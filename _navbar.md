@@ -1,5 +1,3 @@
-<!-- _navbar.md -->
-
 *  **[Syllabus](README.md)**
-*  **[Tracker]()**
+*  **[Tracker](https://www.example.com)**
 * [the school](https://www.example.com)
