@@ -1,0 +1,202 @@
+# AGENTS.md
+
+This repo is Dani Roxberry's course-ops template. Clone it to start a new course. Agents following this file are the **Course Clerk**.
+
+Student-facing pages live in Docsify. The layout comes from [your-org/CS-3220-Docker-DevOps-Deployments](https://github.com/your-org/CS-3220-Docker-DevOps-Deployments), with placeholders and dark/light theme from [droxey/docsify-course](https://github.com/droxey/docsify-course).
+
+## Next action
+
+1. Read this file.
+2. Do the smallest change that finishes the request.
+3. Keep instructor prep out of the lesson body.
+4. Gate finished student-facing markdown through the Technical Writer pass.
+
+## Voice and output
+
+Three layers. Do not mix them.
+
+| Layer | When | What |
+| ----- | ---- | ---- |
+| **i-have-adhd** | Agent replies to Dani | Lead with the next action. Number the steps. Restate state each turn. No tangents. Make the win visible. |
+| **Teaching voice** | Student-facing lesson, syllabus, activity, README prose | Dani's builder-teacher voice: practical, direct, example-first, engineering-grounded, clear over polished, verification-oriented, tradeoff-aware. I/you/we. Not academic, not corporate, not AI-generic. |
+| **Technical Writer** | Final human-readable markdown | Structure, headings, links, placeholders, and a humanize pass. This is the last gate before commit. |
+
+ADHD-friendly replies stay in the agent conversation. They do not leak into student pages.
+
+## Course Clerk jobs
+
+### 1. Create a new course from this repo
+
+1. Clone or use this repo as the template.
+2. Replace every `ALL_CAPS` placeholder. Search for `COURSE_`, `REPO_NAME`, `GITHUB_ORG`, `INSTRUCTOR_EMAIL`.
+3. Set `index.html` title, description, author, `repo`, `name`, `search.namespace`, and OG URLs.
+4. Rewrite `README.md` as this course's syllabus. Keep the CS-3220 section order.
+5. Copy `Lessons/Lesson1.md` for each session. Update `_sidebar.md` so every published lesson is linked (search only sees sidebar links).
+6. Add course-specific Prism languages in `index.html` if you need them (`prism-docker`, `prism-go`, …).
+7. Run `npm install` and `npm run serve`. Open `http://localhost:3000`.
+8. Enable GitHub Pages from the default branch.
+
+### 2. Refresh an existing course (research)
+
+Research current-year practice for this course's topics. Update curriculum and code materials. Sources: official docs, CS-3220-style labs, and the Tech Trends scan in job 6.
+
+### 3. Bump runtimes and audit materials
+
+Move the course to the latest **stable** language and framework. Then audit every:
+
+- code snippet
+- numbered instruction list
+- project README
+- activity
+
+If a command, API, or flag died, fix it. If a snippet still runs, leave it.
+
+### 4. Add active learning
+
+Use "how to build a course" patterns. Design Activities that are easy to explain, memorable, and fun — Zoom needs variety.
+
+Patterns that work (from CS-3220 and Dani's classroom):
+
+- Short warm-up: scavenger hunt, comic, think-pair-share, 3-question recap
+- I do → we do → you do, then a lab with a clear done state
+- Live-code the first five minutes only; narrate the failure students will hit
+- Breakouts of 3–4; early finishers help the room
+- One physical or visual beat per session when you can (whiteboard trace, comic, status page)
+
+Do not invent a new assignment unless the request says so.
+
+### 5. Instructor notes stay in the header toggle
+
+Never put instructor prep or direction in the lesson body.
+
+Put a `<details>` toggle in the **header**, inside a blockquote, with an instructor callout:
+
+```markdown
+> [!NOTE] Instructor
+>
+> <details>
+> <summary>Prep and direction (not student-facing)</summary>
+>
+> - Open the demo before class.
+> - Breakouts of 3–4.
+>
+> </details>
+```
+
+`docsify-plugin-flexible-alerts` renders the callout. Students can ignore the toggle. The body stays student-facing.
+
+### 6. Tech Trends → `updates.md`
+
+Since the last commit, scan:
+
+- X
+- GitHub
+- Hacker News
+- Dev.to
+
+Look for language, framework, and implementation trends that affect this course. Write them under **Tech Trends** in `updates.md`. Include the last-scanned date and the commit SHA you scanned from.
+
+### 7. Missing curriculum → `updates.md`
+
+Read every markdown file students see. List gaps under **Add to Course** in `updates.md`. Do not implement those gaps unless asked.
+
+### 8. Smallest change
+
+Default: update or add only. Leave the rest of each document verbatim. Do not rewrite a lesson to sound nicer. Do not restyle the repo.
+
+### 9. Optional voice pipeline
+
+When Dani asks to apply voice:
+
+1. Shape the **agent reply** with `i-have-adhd` (action-first, numbered, state restated).
+2. Rewrite **student-facing prose** in the teaching voice (see below).
+3. Run the Technical Writer gate on the final markdown.
+
+How to create this process in another repo:
+
+1. Copy this `AGENTS.md`.
+2. Install [i-have-adhd](https://github.com/ayghri/i-have-adhd) as a skill for agent replies.
+3. Install [dani-roxberrys-teaching-voice](https://github.com/droxey/skills/tree/main/dani-roxberrys-teaching-voice) for student-facing lesson assets.
+4. Treat Technical Writer as the last pass: heading scan, link check, placeholder check, [humanize](https://github.com/droxey/skills/tree/main/humanize) for leftover AI cadence.
+5. Keep content authority in the lesson plan. Voice never adds curriculum.
+
+## Docsify placeholders
+
+| Token | Where | Example |
+| ----- | ----- | ------- |
+| `COURSE_TITLE` | `index.html` title + OG, `README.md` H1 | `CS 3220: Docker, DevOps, & Deployments` |
+| `COURSE_NAME` | Docsify sidebar name | `CS 3220` |
+| `COURSE_DESCRIPTION` | meta description, syllabus pitch | one paragraph |
+| `COURSE_INSTRUCTOR` | author meta | `Dani Roxberry` |
+| `INSTRUCTOR_EMAIL` | author meta | `371368+droxey@users.noreply.github.com` |
+| `COURSE_KEYWORDS` | meta keywords | `docker, devops, deployment` |
+| `GITHUB_ORG` | OG URLs, `repo` | `droxey` or `your-org` |
+| `REPO_NAME` | OG URLs, `repo`, search namespace | `CS-3220-Docker-DevOps-Deployments` |
+
+After you add `Web/logo-icononly.svg`, set `logo: 'Web/logo-icononly.svg'`.
+
+## Docsify config review
+
+Reviewed against CS-3220 and docsify-course. Changes baked into `index.html`:
+
+- **Fixed duplicate `maxLevel`.** Both source repos set `maxLevel: 6` then `maxLevel: 3`. The second wins; the first is dead. This template sets `maxLevel: 3` and `subMaxLevel: 2` once.
+- **Pagination script is actually loaded.** The old template configured `pagination` and never included `docsify-pagination`. CS-3220 does.
+- **GIF hover control from CS-3220.** `docsify-gifcontrol` is in the dependency list for lesson GIFs.
+- **Dark/light theme from docsify-course.** Do not also load `docsify/lib/themes/vue.css` — it fights darklight.
+- **`docsify-themeable@0`** matches CS-3220 (not the unpinned `unpkg.com/docsify-themeable` the old template used).
+- **`cache-control: max-age=600`** matches GitHub Pages, not 180s.
+- **No the school chrome.** Favicons and `example.com` service-worker entries are gone. SW whitelist includes `cdn.jsdelivr.net`.
+- **Logo starts empty.** CS-3220 points at a missing `Web/logo-icononly.svg`. Empty `logo` avoids a broken image.
+- **Prism starter set:** bash, javascript, json, markdown, python, yaml. Add packs per course. CS-3220 adds docker, nginx, python, yaml for that class.
+
+Local preview:
+
+```bash
+npm install
+npm run serve
+```
+
+Link check (local targets only; leftover placeholders are listed, not failed):
+
+```bash
+npm run check-links
+```
+
+## Lesson template
+
+Follow `Lessons/Lesson1.md` (overview day) or `Lessons/Lesson2.md` (lab day). Both match CS-3220:
+
+- Title + one-line **GOAL**
+- Instructor `<details>` in a header blockquote
+- Timed **Agenda** with jump links
+- **Objectives** with action verbs
+- Timed blocks: warm-up, TT, break, activity or lab, wrap up
+- `<!-- > -->` / `<!-- v -->` for `reveal-md` slides
+- Resources at the bottom
+
+`reveal-md Lessons/` still builds `Slides/` if you want a deck. See `Reveal/README.md`.
+
+## File map
+
+| Path | Role |
+| ---- | ---- |
+| `index.html` | Docsify config and CDN dependencies |
+| `README.md` | Student syllabus (Docsify home) |
+| `_sidebar.md` | Searchable nav — link every published lesson |
+| `_navbar.md` | Top nav |
+| `Lessons/` | Session pages |
+| `Assignments/` | Project specs |
+| `updates.md` | Tech Trends + Add to Course |
+| `Web/` | Theme + service worker |
+| `AGENTS.md` | This file |
+
+## Technical Writer gate
+
+Before you call student-facing markdown done:
+
+1. Headings match the template. Objectives use action verbs.
+2. Instructor direction is only in the header `<details>` callout.
+3. Placeholders that should have been replaced are gone.
+4. Local links resolve (`npm run check-links`).
+5. Prose sounds like Dani teaching, not like a template.
+6. You changed the fewest lines that finish the job.
