@@ -1,0 +1,12 @@
+{
+  "name": "sample-course",
+  "private": true,
+  "description": "Filled SAMPLE course proving Syllabus-Template customization. Not a live CS offering.",
+  "scripts": {
+    "start": "docsify serve .",
+    "serve": "docsify serve ."
+  },
+  "devDependencies": {
+    "docsify-cli": "^4.4.4"
+  }
+}
