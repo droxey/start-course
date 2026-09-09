@@ -1,6 +1,6 @@
 # SAMPLE Project Rubric
 
-Use this table when you score the [SAMPLE Project](SampleProject.md). Demo only — not a live CS rubric.
+Use this table when you score the [SAMPLE Project](Projects/SampleProject.md). Demo only — not a live CS rubric.
 
 | Expectation | Does not meet | Meets | Exceeds |
 | ----------- | ------------- | ----- | ------- |
