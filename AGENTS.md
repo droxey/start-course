@@ -8,7 +8,7 @@ Student-facing pages live in Docsify. The layout comes from [your-org/CS-3220-Do
 
 1. Read this file.
 2. Do the smallest change that finishes the request.
-3. Keep instructor prep out of the lesson body.
+3. Keep instructor prep out of the student-facing mid-body. Put it under `## For curriculum authors` at the bottom.
 4. Gate finished student-facing markdown through the Technical Writer pass.
 
 ## Voice and output
@@ -65,25 +65,32 @@ Patterns that work (from CS-3220 and Dani's classroom):
 
 Do not invent a new assignment unless the request says so.
 
-### 5. Instructor notes stay in the header toggle
+### 5. Instructor notes stay at the bottom
 
-Never put instructor prep or direction in the lesson body.
+Never put instructor prep or direction in the student-facing mid-body (warm-up, TT, activity, lab, wrap), and never in a header LESSON PREP toggle.
 
-Put a `<details>` toggle in the **header**, inside a blockquote, with an instructor callout:
+Put instructor, facilitator, and curriculum-author directives after Additional Resources, under `## For curriculum authors`:
 
 ```markdown
-> [!NOTE] 💻 LESSON PREP
->
-> <details>
-> <summary>💻 LESSON PREP</summary>
->
-> - Open the demo before class.
-> - Breakouts of 3–4.
->
-> </details>
+## For curriculum authors
+
+### ADHD run-of-show
+
+- Open the demo before class.
+- Breakouts of 3–4.
+
+### Facilitator notes
+
+- Visit rooms. Debrief one failure mode in the main room.
+
+### Expert follow-ups
+
+- Optional stretch after the lab.
 ```
 
-`docsify-plugin-flexible-alerts` renders the callout. Students can ignore the toggle. The body stays student-facing.
+ADHD run-of-show is not at the top after the agenda. The student-facing body stays student-facing.
+
+`Lessons/Lesson1.md` and `Lessons/Lesson2.md` starters may still show an old header LESSON PREP shape until those templates are refreshed. Follow this section and [`agents/skills/cs-lesson-plan/SKILL.md`](agents/skills/cs-lesson-plan/SKILL.md) when writing new lessons.
 
 ### 6. Tech Trends → `updates.md`
 
@@ -163,15 +170,14 @@ npm run check-links
 
 ## Lesson template
 
-Copy the starter shape from `Lessons/Lesson1.md` (overview day) or `Lessons/Lesson2.md` (lab day), then rename to `topic_name.md`. Those files are templates, not published canonical names. For naming, header, and GOAL bars, follow [`agents/skills/cs-lesson-plan/SKILL.md`](agents/skills/cs-lesson-plan/SKILL.md). Structure matches CS-3220:
+Copy the starter shape from `Lessons/Lesson1.md` (overview day) or `Lessons/Lesson2.md` (lab day), then rename to `topic_name.md`. Those files are templates, not published canonical names. For naming, header, Author directives, Activity labels (Arabic numerals), and GOAL bars, follow [`agents/skills/cs-lesson-plan/SKILL.md`](agents/skills/cs-lesson-plan/SKILL.md). Structure matches CS-3220:
 
 - Title + one-line **GOAL**
-- Instructor `<details>` in a header blockquote
 - Timed **Agenda** with jump links
 - **Objectives** with action verbs
 - Timed blocks: warm-up, TT, break, activity or lab, wrap up
 - `<!-- > -->` / `<!-- v -->` for `reveal-md` slides
-- Resources at the bottom
+- Additional Resources, then `## For curriculum authors` at the bottom
 
 `reveal-md Lessons/` still builds `Slides/` if you want a deck. See `Reveal/README.md`.
 
@@ -194,7 +200,7 @@ Copy the starter shape from `Lessons/Lesson1.md` (overview day) or `Lessons/Less
 Before you call student-facing markdown done:
 
 1. Headings match the template. Objectives use action verbs.
-2. Instructor direction is only in the header `<details>` callout.
+2. Instructor direction is only under `## For curriculum authors` at the bottom (after Additional Resources) — never in the header or mid-body.
 3. Placeholders that should have been replaced are gone.
 4. Local links resolve (`npm run check-links`).
 5. Prose sounds like Dani teaching, not like a template.
@@ -207,5 +213,7 @@ Standing bars for lesson Markdown live in [`agents/skills/cs-lesson-plan/SKILL.m
 
 - File naming: `topic_name.md` (never `LessonNN.md` as canonical content)
 - Header: no Author / Session / Bars / Accuracy / MVP meta stack — open with `# Title` → `GOAL:` → agenda
+- Author directives: `## For curriculum authors` at the bottom after Additional Resources (ADHD run-of-show / facilitator / Expert follow-ups — never header or mid-body)
+- Activity labels: Arabic numerals (`Lab 1`, `Hands-on 1`) — never Roman (`Lab I`)
 - Voice: job-sim; `GOAL:`; rookie/beginner on-the-job tips (never hire-bar in the plan)
 - TT: 30–40m with 3–4 mid-talk pulse checks
