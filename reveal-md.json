@@ -10,6 +10,6 @@
   "assetsDir": "assets",
   "staticDirs": "Lessons/Images",
   "css": [
-      "Reveal/school.css"
+      "Reveal/course-theme.css"
   ]
 }
