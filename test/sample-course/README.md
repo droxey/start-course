@@ -8,7 +8,7 @@
 >
 > This folder is the **filled sample** that proves [Syllabus-Template](https://github.com/droxey/Syllabus-Template) customization. Placeholder tokens (`COURSE_*`, `REPO_NAME`, `GITHUB_ORG`) are replaced with concrete SAMPLE values.
 >
-> Lesson bodies here are a historical filled proof. They do **not** match today's lesson bars. For a new course, copy [`templates/LESSON_TEMPLATE.md`](../../templates/LESSON_TEMPLATE.md) — do not author from these modules.
+> Lesson bodies here are a historical filled proof. They do **not** match today's lesson bars. For a new course, copy [`templates/LESSON_TEMPLATE.md`](https://github.com/droxey/Syllabus-Template/blob/master/templates/LESSON_TEMPLATE.md) — do not author from these modules.
 >
 > **This is not a live CS offering.** Do not enroll, advertise, or treat CS 9999 as a real university / your-org class. The blank starter stays at the **repo root**. Serve *this* folder to preview the filled site.
 >
