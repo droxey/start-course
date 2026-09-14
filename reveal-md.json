@@ -8,8 +8,5 @@
   "scripts": [
   ],
   "assetsDir": "assets",
-  "staticDirs": "lessons/images",
-  "css": [
-      "reveal/school.css"
-  ]
+  "staticDirs": "lessons/images"
 }
