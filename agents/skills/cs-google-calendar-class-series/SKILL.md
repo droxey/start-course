@@ -26,7 +26,7 @@ Instructor ops for CS class recurrence on the teaching/work calendar. Repo canon
 
 Slack ops live in [cs-slack](sand-workflow:cs-slack) and `SLACK.md`. Summary: `#cs-xxxx` (4-digit code); invites only when Dani hands Ellucian CSV; confirm before sends.
 
-## Do not
+## Guardrails
 
 - Put Google Meet conference data on class events
 - Skip the example.edu invite
