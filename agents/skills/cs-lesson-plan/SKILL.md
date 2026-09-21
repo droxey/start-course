@@ -254,7 +254,7 @@ When telling learners to copy a code sample from the plan into their editor, use
 Do not change unrelated “port” words (TCP port, `localhost:3000`, airport, etc.).
 
 
-## Wording: cleanup not scrub (hard) (hard)
+## Wording: cleanup not scrub (hard)
 
 In user-facing CS course work (chat, PR titles/bodies, commit messages, lesson notes), say **cleanup** — never **scrub**.
 
