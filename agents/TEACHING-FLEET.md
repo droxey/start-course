@@ -37,7 +37,7 @@ Related: [TERM.md](../TERM.md) · [DECISIONS.md](../DECISIONS.md) · [agents.md]
 | Skill | Role |
 | ----- | ---- |
 | `cs-lesson-plan` | Lesson Markdown bars |
-| `cs-lesson1-only-template` | Sole Lesson1/LESSON_TEMPLATE starter |
+| `cs-lesson1-only-template` | Sole LESSON_TEMPLATE starter (baseline bars) |
 | `cs-term-start` | TERM.md course/day-1 checklist |
 | `cs-google-calendar-class-series` | Calendar invite ops |
 | `cs-slack` | `#cs-xxxx` + send guardrails |
