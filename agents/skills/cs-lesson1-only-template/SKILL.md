@@ -1,23 +1,23 @@
 ---
 name: cs-lesson1-only-template
 description: >-
-  Use when drafting or copying a Syllabus-Template lesson. templates/LESSON_TEMPLATE.md
+  Use when drafting or copying a Syllabus-Template lesson. lessons/Lesson1.md
   is the only starter. Never author from Lesson2.
 ---
 # LESSON_TEMPLATE is the sole Syllabus-Template starter
 
-Syllabus-Template ships **one** lesson file to copy-from-and-rename: [`templates/LESSON_TEMPLATE.md`](../../../templates/LESSON_TEMPLATE.md).
+Syllabus-Template ships **one** lesson file to copy-from-and-rename: [`lessons/Lesson1.md`](../../../lessons/Lesson1.md).
 
 ## Hard rules
 
-- **Copy `templates/LESSON_TEMPLATE.md` only.** Save the copy as `lessons/<topic_name>.md` (kebab or short TopicCase).
+- **Copy `lessons/Lesson1.md` only.** Save the copy as `lessons/<topic_name>.md` (kebab or short TopicCase).
 - **Never** author from `Lesson2`, `lessons/lesson2.md`, or `slides/lesson2.html`. Those files are removed.
 - **Never** treat `LessonNN.md` as published canonical content. `LESSON_TEMPLATE.md` is a starter, not a Day 1 filename you keep after you fill the course.
 - Ship bars for naming, voice, TT, and labels live in [`cs-lesson-plan`](../cs-lesson-plan/SKILL.md). This skill only pins the starter file.
 
 ## How to start a session
 
-1. Copy `templates/LESSON_TEMPLATE.md` → `lessons/<topic_name>.md`.
+1. Copy `lessons/Lesson1.md` → `lessons/<topic_name>.md`.
 2. Replace `LESSON_TITLE` and the placeholder CONCEPT / activity copy.
 3. Link the new file from `_sidebar.md` and the syllabus schedule. Search only sees sidebar links.
 4. Keep the locked bars below. Do not invent a second starter.
