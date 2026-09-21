@@ -128,3 +128,9 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 - **Reason:** agents.md had been updated to `Lessons/Lesson1.md` but that path did not exist; only `templates/LESSON_TEMPLATE.md` was on disk. Avoid `Lessons/` vs `lessons/` case collision.
 - **Canon:** lessons/Lesson1.md; agents.md; cs-lesson1-only-template; cs-lesson-plan.
 
+### Restore LESSON_TEMPLATE sole starter name
+
+- **Decision:** Canonical lesson starter filename is `templates/LESSON_TEMPLATE.md`. `lessons/Lesson1.md` is a pointer only.
+- **Reason:** Dani 2026-09-21 — wants it called LESSON_TEMPLATE.
+- **Canon:** templates/LESSON_TEMPLATE.md; agents.md; cs-lesson1-only-template; cs-lesson-plan.
+
