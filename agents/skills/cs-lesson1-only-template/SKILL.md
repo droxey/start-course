@@ -4,7 +4,7 @@ description: >-
   Use when drafting or copying a Syllabus-Template lesson. lessons/Lesson1.md
   is the only starter. Never author from Lesson2.
 ---
-# LESSON_TEMPLATE is the sole Syllabus-Template starter
+# lessons/Lesson1.md is the sole Syllabus-Template starter
 
 Syllabus-Template ships **one** lesson file to copy-from-and-rename: [`lessons/Lesson1.md`](../../../lessons/Lesson1.md).
 
@@ -12,7 +12,7 @@ Syllabus-Template ships **one** lesson file to copy-from-and-rename: [`lessons/L
 
 - **Copy `lessons/Lesson1.md` only.** Save the copy as `lessons/<topic_name>.md` (kebab or short TopicCase).
 - **Never** author from `Lesson2`, `lessons/lesson2.md`, or `slides/lesson2.html`. Those files are removed.
-- **Never** treat `LessonNN.md` as published canonical content. `LESSON_TEMPLATE.md` is a starter, not a Day 1 filename you keep after you fill the course.
+- **Never** treat `LessonNN.md` as published canonical content. `templates/LESSON_TEMPLATE.md` is a pointer only, not a Day 1 filename you keep after you fill the course.
 - Ship bars for naming, voice, TT, and labels live in [`cs-lesson-plan`](../cs-lesson-plan/SKILL.md). This skill only pins the starter file.
 
 ## How to start a session
@@ -24,7 +24,7 @@ Syllabus-Template ships **one** lesson file to copy-from-and-rename: [`lessons/L
 
 ## Locked bars (do not drop)
 
-These must appear in every lesson copied from `LESSON_TEMPLATE.md`:
+These must appear in every lesson copied from `lessons/Lesson1.md`:
 
 | Bar | Required shape |
 | --- | -------------- |
@@ -71,4 +71,4 @@ Author-notes shape:
 ## Out of scope
 
 - Do not rewrite other CS course repos from this skill. This pin is Syllabus-Template only.
-- Do not restore Lesson2 as a "lab day" twin. Lab-heavy days still start from `LESSON_TEMPLATE.md` and keep Activity 1 / Activity 2.
+- Do not restore Lesson2 as a "lab day" twin. Lab-heavy days still start from `lessons/Lesson1.md` and keep Activity 1 / Activity 2.
