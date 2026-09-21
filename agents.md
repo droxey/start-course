@@ -223,6 +223,8 @@ Copy the starter shape from `templates/LESSON_TEMPLATE.md` only, then save as `l
 | `agents.md` | Agent jobs (this file) |
 | `agents/skills/cs-lesson1-only-template/` | LESSON_TEMPLATE starter pin |
 | `agents/skills/cs-lesson-plan/` | Standing lesson-plan bars |
+| `agents/skills/cs-term-start/` | Term start + course plan (read TERM.md; human gates) |
+| `agents/skills/cs-google-calendar-class-series/` | Calendar class series + #cs-xxxx Slack day-1 |
 | `grain/` | video-pipeline `CourseConfig` template (`course.yaml`) — see `grain/README.md` |
 | `reveal/` | reveal-md notes (`README.md`) — no the school theme |
 | `slides/` | Optional reveal-md output. Generate; do not keep leftover decks |
