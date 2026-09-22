@@ -136,7 +136,7 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 
 ### Judge CS pilot order
 
-- **Decision:** Pilot Judge on CS workflows in this order: (5) executor-done on one CS-4210 section patch, then (4) bar compliance smoke on Interfaces/Protocols-class lessons. Judge densifies Choice/Score/Noul judgments between TERM gates only — does not replace human content review, calendar approve, Slack confirm-before-send, snippet Code Review, or DECISIONS.md.
+- **Decision:** Pilot Judge on CS workflows in this order: (5) executor-done on one CS-4210 section patch, then (4) bar compliance smoke on Interfaces/Protocols-class lessons. Judge densifies Choice/Score/Noul judgments between TERM gates only — does not replace Writer, human content review, calendar approve, Slack confirm-before-send, snippet Code Review, or DECISIONS.md.
 - **Reason:** Dani 2026-09-21 approved Judge’s proposed pilot order.
 - **Canon:** agents/TEACHING-FLEET.md; TERM.md human gates; Teacher ↔ Judge handoff.
 
