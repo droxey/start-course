@@ -41,3 +41,11 @@ Related: [TERM.md](../TERM.md) · [DECISIONS.md](../DECISIONS.md) · [agents.md]
 | `cs-term-start` | TERM.md course/day-1 checklist |
 | `cs-google-calendar-class-series` | Calendar invite ops |
 | `cs-slack` | `#cs-xxxx` + send guardrails |
+
+## Judge — CS judgment densifier
+
+- **Owner:** Judge bot (Choice / Score / Noul + confidence)
+- **Does not replace:** human content review, calendar approve, Slack confirm, snippet Code Review, DECISIONS.md
+- **Pilot (Dani 2026-09-21):** (5) executor-done on one CS-4210 section patch → then (4) bar compliance smoke on Interfaces/Protocols-class lessons
+- **Later hooks:** week-topic fit, OUTLINE vs LESSON_TEMPLATE, section-only safety, Additional Resources relevance
+
