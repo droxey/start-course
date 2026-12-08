@@ -6,7 +6,7 @@
     "start": "docsify serve .",
     "serve": "docsify serve .",
     "check-links": "node scripts/check-links.js",
-    "test": "node --test scripts/check-links.test.js"
+    "test": "node --test scripts/check-links.test.js scripts/lesson-bars.test.js"
   },
   "devDependencies": {
     "docsify-cli": "^4.4.4"

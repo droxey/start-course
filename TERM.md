@@ -4,7 +4,7 @@ Instructor/agent checklist for standing up an ACS course and opening day 1. Not 
 
 **Agents:** read this file before any course-plan or day-1 work. Execute autonomous steps; stop and ask Dani for approval gates listed below.
 
-Related ops: [CALENDAR.md](CALENDAR.md) · [SLACK.md](SLACK.md) · [setup.md](setup.md) · [DECISIONS.md](DECISIONS.md) · [agents/TEACHING-FLEET.md](agents/TEACHING-FLEET.md)
+Related ops: [CALENDAR.md](CALENDAR.md) · [SLACK.md](SLACK.md) · [setup.md](setup.md) · [DECISIONS.md](DECISIONS.md)
 
 ## Human Gates (Do Not Skip)
 
