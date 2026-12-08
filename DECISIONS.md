@@ -36,7 +36,7 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 
 - **Decision:** outcomes → week topics → README `## Schedule` (one pass for Dani review) → `Lessons/OUTLINE.md` → full lessons → sidebar.
 - **Reason:** Dani’s preferred plan sequence before day-1 launch.
-- **Canon:** TERM.md; [cs-term-start](agents/skills/cs-term-start/SKILL.md).
+- **Canon:** TERM.md; cs-term-start.
 
 ### Keep intact / no prior-term redraft
 
@@ -78,13 +78,13 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 
 - **Decision:** Channel pattern `#cs-xxxx` (4-digit code from repo prefix). Channels usually already created — invites only. Roster from Ellucian CSV. When Dani hands the list, add people (handoff = OK for invites). Confirm before Slack *sends*; no grades/scores; no private feedback in channels.
 - **Reason:** Dani interview + existing faculty guardrails.
-- **Canon:** SLACK.md; [cs-slack](agents/skills/cs-slack/SKILL.md).
+- **Canon:** SLACK.md; cs-slack.
 
 ### Calendar
 
 - **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite 371368+droxey@users.noreply.github.com; title `CS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
 - **Reason:** Dani interview + prior standing calendar rules.
-- **Canon:** CALENDAR.md; [cs-google-calendar-class-series](agents/skills/cs-google-calendar-class-series/SKILL.md).
+- **Canon:** CALENDAR.md; cs-google-calendar-class-series.
 
 ### Docsify
 
