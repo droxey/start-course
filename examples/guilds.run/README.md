@@ -22,6 +22,8 @@ python3 build_standalone.py
 
 ## Run the example
 
+Allow 30 minutes for slides 1–6 and the slide 8 assignment, or 33 minutes including slide 7. The [walkthrough timing and assignment](practice/guide.md) cover setup checks, model replies, learner work, and retries.
+
 The last slide replays the review of two practice drafts with a simple rubric. The Git demo creates and verifies an actual local commit. The live Guilds walkthrough uses the same ticket and prompts on a running instance with a connected model.
 
 ~~~sh

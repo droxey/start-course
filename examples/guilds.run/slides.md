@@ -21,6 +21,8 @@
 
 Notes:
 
+**Clock.** 0–2 min · Read the issue and check the model connection.
+
 **Say · about 45 seconds**
 
 “Support gets the same question every week. When can I reach a person? The issue asks for one line in the help file. That’s a small enough change for someone learning Git, but it still gives them a real reason to use a branch. We’ll use two agents in guilds.run to turn this ticket into a short assignment. One will write the lab. The other will check what a student would actually hand in. Then we’ll run Git and see whether the evidence is enough to grade it.”
@@ -57,6 +59,8 @@ Create `curriculum-lab` and use the same connected model for both agents.
 For each agent, open **Prompt**, edit **Task**, and save.
 
 Notes:
+
+**Clock.** 2–7 min · Create both agents and save their Tasks.
 
 **Say · about 55 seconds**
 
@@ -97,6 +101,8 @@ Notes:
 
 Notes:
 
+**Clock.** 7–9 min · Include the planner reply and learner prediction.
+
 **Say · about 50 seconds**
 
 “I select the planner from the at-sign menu and send the ticket. The mention directs this request to the planner. Sending a fresh message to the group without an agent tag can wake both agents. In this exercise I want the reviewer to wait until there is a draft on the screen. I’ve asked the planner to leave submission instructions for a second pass. Read the reply as a student. You can make the edit and commit it, but what exactly would you send me to show you did the work?”
@@ -132,6 +138,8 @@ Tag `@assignment-reviewer` and include the exact draft in the same message.
 
 Notes:
 
+**Clock.** 9–11 min · Include the reviewer reply and discuss its evidence.
+
 **Say · about 55 seconds**
 
 “I choose the reviewer in the at-sign menu and paste the draft into that same message. The draft says to use a new branch. A grader still needs to know which branch to look at. It says to commit once. The full commit SHA, or commit identifier, tells the grader exactly which version the student submitted. The reviewer has two concrete gaps to point to. Notice how small the handoff is. I choose the text to review, and the reviewer gives me the decision and its evidence.”
@@ -165,6 +173,8 @@ On the reviewer’s reply, choose **Inspect run**.
 </div>
 
 Notes:
+
+**Clock.** 11–13 min · Inspect the run together.
 
 **Say · about 55 seconds**
 
@@ -202,6 +212,8 @@ Ask for branch `docs/support-hours` and its full commit SHA.
 
 Notes:
 
+**Clock.** 13–15 min · Request the revision and recheck. Start the ten-minute Git block with the demo below.
+
 **Say · about 65 seconds**
 
 “Now I ask for the missing evidence in the assignment itself. The student will submit the branch name and full commit identifier. The branch name tells the grader where to look. The identifier pins the exact version it should check. In the diagram, `main` still points to the original commit. Our new branch has one more commit with the hours. Watch what happens when I run the included lab. The script asks Git four questions, including whether that committed file contains the exact support line. A text review tells us the instructions ask for evidence. These checks tell us the submitted work meets the ticket.”
@@ -216,7 +228,7 @@ Notes:
 
 <!-- .slide: id="save" -->
 
-## Decide what to keep
+## Optional · Reuse this guild
 
 <dl class="storage">
   <div><dt>Task</dt><dd>“Check for a branch name and a full commit SHA.”</dd></div>
@@ -227,11 +239,13 @@ Notes:
 
 Notes:
 
+**Clock.** Optional +3 min · Skip to slide 8 to stay on the 30-minute core schedule.
+
 **Say · about 55 seconds**
 
 “The check for a branch and commit belongs in the reviewer’s Task because it should apply to the next assignment, too. The approved lab is something the whole team can reuse, so I put it in a shared note. Memory is the continuity one agent writes for itself. The reviewer might keep a short pointer to where its approved labs live. I can check that in its State tab if it writes a reminder. When I want a second team with the same roles and Tasks, I export a recipe and choose the model for each role when I apply it.”
 
-**Show.** In the guild’s **State**, open **Notes** and use a note that grants both roles access. In the reviewer’s **State**, open **Memory** to inspect what it retained, if present. To reuse the configuration, open **Guild options**, choose **Save as recipe**, select **Approve**, then **Export** the JSON. The new guild gets its own model selections and connections when the recipe is applied. A routine can later wake an agent on a schedule, for example to remind the reviewer to check a periodic assignment queue.
+**Show.** Use the four examples on screen to discuss what belongs in each place. Ask which parts of the assignment the next team could reuse. To reuse the configuration, open **Guild options**, choose **Save as recipe**, select **Approve**, then **Export** the JSON. The new guild gets its own model selections and connections when the recipe is applied. A routine can later wake an agent on a schedule, for example to remind the reviewer to check a periodic assignment queue.
 
 **Sources**
 
@@ -242,7 +256,9 @@ Notes:
 
 <!-- .slide: id="practice" -->
 
-## Try the review yourself
+## Complete issue 17
+
+Replay the two sample reviews, then work the ticket.
 
 <div class="practice" data-practice>
   <div class="practice-controls" role="group" aria-label="Choose a practice draft">
@@ -267,15 +283,19 @@ Notes:
   <template data-draft="revised" data-label="Revised draft">Create branch docs/support-hours. Add the hours to help.txt and commit once. Keep main at lab-start. Submit the branch name and full commit SHA.</template>
 </div>
 
-This replay checks a fixed rubric offline. The notes have prompts for the live walkthrough.
+On `docs/support-hours`, add `Support hours: Mon-Fri, 9 AM-5 PM ET.` to `help.txt` in one commit from `lab-start`. Keep `main` at `lab-start`.
+
+**Run the checker. Submit your branch name and full commit SHA.**
 
 Notes:
+
+**Clock.** 15–25 min · Git demo, practice and submission. Debrief at 25–28 min and reserve 28–30 min for a retry. Add three minutes to these clock times if you taught slide 7.
 
 **Say · about 45 seconds**
 
 “Look at the first draft and predict the two items the reviewer will flag. Now check it. The replay checks the same two pieces of evidence each time. Switch to the revision and see which exact wording passes. To do this with a live guild, start with the two saved Tasks, tag the planner with the issue, and send the draft to the reviewer. Before you call the assignment ready, open the reviewer’s run and point to the evidence. For a follow-up, keep the two-agent setup and write a new ticket for a one-line change to the help page.”
 
-**Show.** Give learners a moment to predict the result. Click **Check first draft**, then **Check revision**. Ask one learner to point to the branch name and another to the request for the full SHA. For hands-on work, give them `practice/guide.md` from the source bundle. Slides 2–6 carry the setup, Tasks, messages, and expected checks.
+**Show.** The two buttons replay fixed examples offline. Give learners a moment to predict the result. Click **Check first draft**, then **Check revision**. Ask one learner to point to the branch name and another to the request for the full SHA. Give learners the **Your assignment** section of `practice/guide.md` from the source bundle. Have each person run the checker on their own commit, then hand in the branch name and full SHA on separate lines. Invite first-time Git users to follow the command sequence and experienced users to work from the ticket. Slides 2–6 carry the setup, Tasks, messages, and expected checks.
 
 **Sources**
 

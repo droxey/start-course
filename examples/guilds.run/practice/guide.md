@@ -11,6 +11,27 @@ Support hours: Mon-Fri, 9 AM-5 PM ET.
 
 The learner will make one commit on a feature branch. The main branch should still point to the starting commit.
 
+## Walkthrough timing
+
+Reserve **30 minutes for the core walkthrough** or **33 minutes with the optional reuse demo**. These are teaching estimates. Start the clock with the issue on screen. The blocks include narration and actions together.
+
+| Core clock | Slide | What happens |
+| --- | --- | --- |
+| 0–2 min | 1 | Read the ticket. Open the running instance and check the connected model. Ask what a grader would need. |
+| 2–7 min | 2 | Create the guild and two agents. Save both Tasks. |
+| 7–9 min | 3 | Send the ticket, allow time for the planner’s reply, and predict what is missing. |
+| 9–11 min | 4 | Send the draft to the reviewer, wait for its verdict, and identify the two missing details. |
+| 11–13 min | 5 | Inspect the actual run and locate the draft and checklist. |
+| 13–15 min | 6 | Request and review the revision, allow time for replies, then show how to start the Git lab. |
+| Optional +3 min | 7 | Export the two roles as a recipe if you expect to reuse them. Otherwise go straight to slide 8. |
+| 15–25 min | 8 | Run the Git demo and compare the drafts. Give learners the keyboard to complete issue 17, check their commit, and submit. |
+| 25–28 min | 8 | Inspect a submission and debrief. Ask which check ties the submission to one commit. |
+| 28–30 min | 8 | Buffer for a slow reply or one retry. |
+
+For a pilot, record elapsed time from handing over the ticket to the first four-check pass. Count first-attempt passes out of all learners who attempted the ticket.
+
+Before class, install Python 3 and Git 2.28+ and open the example folder. Run `python3 --version` and `git --version`. For a live demo, start guilds.run and connect a model before the clock starts. If an agent stays silent, check the selected mention, model connection, and saved Task. If a reply differs from the sample, grade its actual wording against the two review criteria. If a reply takes more than a minute, use the sample draft or revision below to continue. If Python or Git is missing, use the standalone deck to practice the review, then return to the Git task after installation. If the instance is unavailable, use the slide examples for the chat and transcript discussion, then run the local Git lab.
+
 ## Live walkthrough in guilds.run
 
 Start with a running instance and a connected model. [Install guilds.run](https://docs.guilds.run/getting-started/install) · [Connect a model](https://docs.guilds.run/getting-started/model-keys)
@@ -73,6 +94,14 @@ the tag for the starting commit.
 
 Expected assignment **Create branch docs/support-hours from lab-start. Add the specified line to help.txt and commit once. Keep main at lab-start. Submit the branch name and full commit SHA.**
 
+## Your assignment
+
+For guided practice, use the copy-ready Tasks and fixed first draft above.
+
+Start at `lab-start`. Create `docs/support-hours`, add the exact support-hours line from issue 17 to `help.txt`, and commit once. Keep `main` at `lab-start`. Run the checker on your own repository. Hand in two lines: your branch name and its full commit SHA. The instructor needs access to your practice repository to verify that submission.
+
+If this is your first branch, follow the commands below one at a time. If you already use Git, work from the ticket and use the checker as your feedback. For an extra challenge, show how the checker responds to a stale SHA and explain why the correct branch name alone is insufficient.
+
 ## Run the Git lab
 
 Use Python 3 and Git 2.28 or later. From the bundle’s main folder, run the completed example against a temporary local repository.
@@ -103,6 +132,14 @@ python3 practice/git_lab.py check help-center FULL_COMMIT_SHA
 ~~~
 
 The checker reads the commit at the branch tip. It checks that the SHA matches the submission, that the feature branch adds one commit to `lab-start`, that the committed help file has the exact requested line, and that `main` points to `lab-start`. A failed check returns a nonzero exit status. The live model may phrase its review differently. Grade the Git evidence with the checker.
+
+### If a check fails
+
+- **Wrong directory.** Run the checker from the example folder with the practice directory as its first argument. Run Git inspection commands inside the practice directory.
+- **Branch missing.** In the practice repository, run `git branch --show-current` and check the spelling against `docs/support-hours`.
+- **SHA mismatch.** Run `git rev-parse docs/support-hours`, copy the entire result, and check again from the example folder.
+- **Wrong line or commit count.** Use `git show docs/support-hours:help.txt` and `git log --oneline lab-start..docs/support-hours` to see what the grader reads. For a fresh attempt, start a new practice directory and use that directory in the check command.
+- **Main moved.** Compare `git rev-parse main` and `git rev-parse lab-start`. Start a fresh practice directory if you committed on main.
 
 ## Guilds references
 
