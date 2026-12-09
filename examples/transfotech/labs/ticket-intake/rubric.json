@@ -1,0 +1,9 @@
+{
+  "criteria": [
+    { "id": "trim", "points": 20, "feedback": "Trim the title and priority before returning a record." },
+    { "id": "normalize", "points": 20, "feedback": "Normalize allowed priorities, return a new object with only title and priority, and keep the original unchanged." },
+    { "id": "blank", "points": 20, "feedback": "Reject empty and whitespace-only titles or priorities by returning null." },
+    { "id": "invalid", "points": 20, "feedback": "Use an explicit allowlist of low, medium and high; return null otherwise." },
+    { "id": "types", "points": 20, "feedback": "Guard against missing fields, non-string values, arrays and null before calling string methods." }
+  ]
+}
