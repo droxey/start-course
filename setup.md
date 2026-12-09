@@ -72,6 +72,8 @@ Link every published lesson from `_sidebar.md` after the file exists. Do not add
 
 `test/sample-course/` is a filled proof that tokens can be replaced. Its lesson bodies are historical — they do not match today's bars. Do not author a new course from those modules.
 
+Use the [single-project assessment example](examples/project-assessment/README.md) to connect a tutorial, a submission, and objective-level grading evidence.
+
 ## Lesson instructor notes
 
 Lesson-level instructor notes go **only** in the lesson template author block at the bottom of the lesson:
