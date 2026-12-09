@@ -72,6 +72,10 @@ Link every published lesson from `_sidebar.md` after the file exists. Do not add
 
 `test/sample-course/` is a filled proof that tokens can be replaced. Its lesson bodies are historical — they do not match today's bars. Do not author a new course from those modules.
 
+## Instructor examples
+
+- [Build your first guild](examples/guilds.run/README.md) includes an editable Reveal.js deck, speaker notes, and a runnable Git lab.
+
 ## Lesson instructor notes
 
 Lesson-level instructor notes go **only** in the lesson template author block at the bottom of the lesson:
