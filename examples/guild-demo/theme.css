@@ -140,11 +140,36 @@ button:focus-visible, a:focus-visible {
   text-transform: uppercase;
 }
 
-.reveal .hero-copy > p:last-child {
+.reveal .hero-copy > .hero-description {
   max-width: 450px;
   margin-top: 24px;
   color: #d3e3d4;
   font-size: 29px;
+}
+
+.reveal .hero-copy .session-meta {
+  margin-top: 20px;
+  color: var(--lime);
+  font: 600 17px var(--mono);
+}
+
+.reveal .optional-label {
+  margin-bottom: 14px;
+  color: var(--green);
+  font: 650 18px var(--mono);
+}
+
+.reveal .practice-paths {
+  margin-top: 19px;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.reveal .replay-caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 18px;
 }
 
 .issue {
