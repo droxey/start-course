@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "status": "illustrative-proposal",
+  "weekCount": 24,
+  "phases": [
+    {
+      "id": "foundations",
+      "start": 1,
+      "end": 5,
+      "project": {
+        "id": "queue-cli",
+        "deliverable": "Support queue command-line tool",
+        "rubric": [
+          "Correct queue behavior",
+          "Reproducible tests",
+          "Clear instructions"
+        ],
+        "reuses": []
+      },
+      "checkpoint": "Demonstrate CLI and explain behavior without AI"
+    },
+    {
+      "id": "frontend",
+      "start": 6,
+      "end": 9,
+      "project": {
+        "id": "queue-ui",
+        "deliverable": "Accessible support worklist",
+        "rubric": [
+          "Accessible controls",
+          "Correct state and filtering",
+          "Responsive layout"
+        ],
+        "reuses": [
+          "queue-cli"
+        ]
+      },
+      "checkpoint": "Demonstrate responsive worklist"
+    },
+    {
+      "id": "backend",
+      "start": 10,
+      "end": 14,
+      "project": {
+        "id": "queue-api",
+        "deliverable": "Authenticated support API and database",
+        "rubric": [
+          "Contract and validation",
+          "Authorization and data integrity",
+          "Integration tests"
+        ],
+        "reuses": [
+          "queue-ui"
+        ]
+      },
+      "checkpoint": "Demonstrate API and secure access"
+    },
+    {
+      "id": "ai",
+      "start": 15,
+      "end": 18,
+      "project": {
+        "id": "queue-ai",
+        "deliverable": "Spec-first support assistant",
+        "rubric": [
+          "Grounded responses",
+          "Verified changes",
+          "Safety and failure handling"
+        ],
+        "reuses": [
+          "queue-api"
+        ]
+      }
+    },
+    {
+      "id": "production",
+      "start": 19,
+      "end": 21,
+      "project": {
+        "id": "queue-deploy",
+        "deliverable": "Deployable, observable support service",
+        "rubric": [
+          "Reproducible container",
+          "Deployment verification",
+          "Operational runbook"
+        ],
+        "reuses": [
+          "queue-ai"
+        ]
+      }
+    },
+    {
+      "id": "capstone",
+      "start": 22,
+      "end": 24,
+      "project": {
+        "id": "capstone",
+        "deliverable": "Team-selected product integrating prior work",
+        "rubric": [
+          "Working product",
+          "Test evidence",
+          "Demo and handoff"
+        ],
+        "reuses": [
+          "queue-deploy"
+        ]
+      }
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "phase": "foundations",
+      "lab": "Navigate and inspect project files",
+      "done": "Locate a file and explain its path",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 2,
+      "phase": "foundations",
+      "lab": "Write a ticket status function",
+      "done": "Verify open and closed examples",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 3,
+      "phase": "foundations",
+      "lab": "Prioritize support tickets",
+      "done": "Pass the queue behavior tests",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 4,
+      "phase": "foundations",
+      "lab": "Debug a failing queue test",
+      "done": "Reproduce and fix a failure",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 5,
+      "phase": "foundations",
+      "lab": "Package the queue CLI",
+      "done": "Run the CLI from a clean checkout",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 6,
+      "phase": "frontend",
+      "lab": "Build semantic worklist markup",
+      "done": "Keyboard navigation works",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 7,
+      "phase": "frontend",
+      "lab": "Style the responsive worklist",
+      "done": "Layout works at narrow and wide widths",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 8,
+      "phase": "frontend",
+      "lab": "Add interactive filters",
+      "done": "Filter controls update visible items",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 9,
+      "phase": "frontend",
+      "lab": "Build typed React components",
+      "done": "Render and verify typed worklist",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 10,
+      "phase": "backend",
+      "lab": "Expose tickets through an API",
+      "done": "Return expected response for valid request",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "career-prep"
+      ]
+    },
+    {
+      "week": 11,
+      "phase": "backend",
+      "lab": "Persist tickets in PostgreSQL",
+      "done": "Query persisted data correctly",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 12,
+      "phase": "backend",
+      "lab": "Secure ticket access",
+      "done": "Reject unauthorized access and invalid input",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "auth-security"
+      ]
+    },
+    {
+      "week": 13,
+      "phase": "backend",
+      "lab": "Test API edge cases",
+      "done": "Integration tests pass",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 14,
+      "phase": "backend",
+      "lab": "Integrate frontend and API",
+      "done": "Complete end-to-end ticket flow",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 15,
+      "phase": "ai",
+      "lab": "Specify an AI-assisted feature",
+      "done": "Write acceptance tests before implementation",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 16,
+      "phase": "ai",
+      "lab": "Add a structured LLM response",
+      "done": "Validate response against schema",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "llm-api"
+      ]
+    },
+    {
+      "week": 17,
+      "phase": "ai",
+      "lab": "Retrieve relevant support knowledge",
+      "done": "Return source-grounded answers",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "rag"
+      ]
+    },
+    {
+      "week": 18,
+      "phase": "ai",
+      "lab": "Review AI changes and draft capstone brief",
+      "done": "Pass checks and produce a brief",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "capstone-brief"
+      ]
+    },
+    {
+      "week": 19,
+      "phase": "production",
+      "lab": "Containerize service",
+      "done": "Start service from a clean image",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 20,
+      "phase": "production",
+      "lab": "Deploy to AWS",
+      "done": "Verify a deployment and rollback plan",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa",
+        "aws"
+      ]
+    },
+    {
+      "week": 21,
+      "phase": "production",
+      "lab": "Add logging and operational handoff",
+      "done": "Trace a failed request",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 22,
+      "phase": "capstone",
+      "lab": "Plan and implement capstone sprint",
+      "done": "Ship one accepted feature",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 23,
+      "phase": "capstone",
+      "lab": "Verify and refine capstone",
+      "done": "Pass agreed end-to-end checks",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    },
+    {
+      "week": 24,
+      "phase": "capstone",
+      "lab": "Demo capstone and explain decisions",
+      "done": "Demonstrate product and evidence",
+      "practice": {
+        "labMinutes": 360,
+        "projectMinutes": 180
+      },
+      "tags": [
+        "dsa"
+      ]
+    }
+  ],
+  "advisory": {
+    "checkpointPhases": [
+      "foundations",
+      "frontend",
+      "backend"
+    ],
+    "weeklyTags": [
+      "dsa"
+    ],
+    "milestones": [
+      {
+        "tag": "auth-security",
+        "from": 10,
+        "through": 14
+      },
+      {
+        "tag": "career-prep",
+        "from": 10,
+        "through": 14
+      },
+      {
+        "tag": "llm-api",
+        "from": 15,
+        "through": 18
+      },
+      {
+        "tag": "rag",
+        "from": 15,
+        "through": 18
+      },
+      {
+        "tag": "capstone-brief",
+        "from": 15,
+        "through": 18
+      },
+      {
+        "tag": "aws",
+        "from": 19,
+        "through": 21
+      }
+    ],
+    "distinctTags": [
+      [
+        "llm-api",
+        "rag"
+      ]
+    ],
+    "practiceHours": [
+      200,
+      240
+    ]
+  }
+}
