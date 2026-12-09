@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "profile": "transfotech",
+  "lessons": {
+    "lessons/support-triage.md": {
+      "officialUrls": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "practiceMinutes": 90,
+      "rubric": "assignments/triage/rubric.json",
+      "grader": "assignments/triage/grader.js"
+    }
+  }
+}
