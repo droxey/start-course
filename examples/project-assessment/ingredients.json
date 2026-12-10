@@ -1,0 +1,5 @@
+[
+  {"name": "onions", "needed": 3, "have": 1},
+  {"name": "rice", "needed": 2, "have": 2},
+  {"name": "eggs", "needed": 6, "have": 4}
+]
