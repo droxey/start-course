@@ -19,6 +19,10 @@
 
 Slide 8 is optional and excluded. From this exact checkout, `python3 practice/git_lab.py demo` passed all four checks, all ten Git regression tests passed, and a separate **scripted** submission also passed the actual checker: `docs/support-hours`, `b90b03ed700a1e082cd77e9d67ffa90f47acd8cc`. The [command output](acceptance-results.json) is technical evidence only, not a learner trial or a live Git-demo timing.
 
+## Authenticated browser access check
+
+At 2026-12-10T12:33:56.576Z, the user-authorized read-only TinyFish run to `https://bots.ac/` completed in 33 seconds and reported **Cloudflare HTTP 521** before the Guilds UI loaded. This records an origin connection error observed during the check, not a diagnosis of the cause or proof that sign-in succeeded. Model and machine availability were not observable. No prompts or settings were submitted. Run duration is browser automation time, not lesson timing. See the [sanitized receipt](acceptance-results.json).
+
 ## To close the gate
 
 1. Use an authorized existing Guilds test instance with a working model and selectable machine. Follow the [practice guide](practice/guide.md).

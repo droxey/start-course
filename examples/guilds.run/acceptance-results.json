@@ -66,7 +66,19 @@
         "exit_code": 0,
         "human": false
       },
-      "blocker": "Protected candidate found; sign-in, authorized test surface, connected model, and selectable machine not verified. No human learner trial."
+      "blocker": "The authorized bots.ac endpoint returned Cloudflare HTTP 521 during authenticated-browser access preflight. Guilds sign-in, connected model, selectable machine and human learner trial were not verified.",
+      "browser_access_check": {
+        "status": "BLOCKED",
+        "checked_at_utc": "2026-12-10T12:33:56.576Z",
+        "endpoint": "https://bots.ac/",
+        "observed": "Cloudflare HTTP 521 before Guilds UI loaded",
+        "tool": "TinyFish",
+        "browser_run_seconds": 33,
+        "browser_step_count": 8,
+        "read_only": true,
+        "model_calls": 0,
+        "receipt": "Sanitized receipt in this record; full authenticated browser report retained privately."
+      }
     },
     "jev": {
       "status": "UNKNOWN",
