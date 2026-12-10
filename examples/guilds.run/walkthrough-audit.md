@@ -1,3 +1,5 @@
+> **Historical evaluation:** This report applies to the earlier branch revision referenced below, not pass 3. For current source-specific validation and outstanding checks, see [validation-pass3.md](validation-pass3.md).
+
 # Walkthrough rehearsal and Jev results
 
 The revised teaching materials are at commit `924381dcaa2ed76f895a906feed31d21faeab00b`. The [practice guide](practice/guide.md) sets aside 30 minutes for the core walkthrough, including a ten-minute Git block, a three-minute debrief and a two-minute buffer. Slide 7 adds three optional minutes.
