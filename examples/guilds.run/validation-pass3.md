@@ -25,7 +25,7 @@ The learner rehearsal used a fresh isolated copy of the bundle, Bash, Python 3.1
 | Submit an abbreviated SHA | Full-SHA check failed as expected; exit 1. The three unrelated checks still passed. |
 | Follow the documented `git -C help-center rev-parse docs/support-hours` recovery | Full SHA recovered; resubmission passed all four checks without changing history. |
 
-The actual learner submission was branch `docs/support-hours`, commit `edea9f2e0f958c2909f1e3fff2d92f613aafe2a9`.
+The scripted rehearsal submission used branch `docs/support-hours`, commit `edea9f2e0f958c2909f1e3fff2d92f613aafe2a9`.
 
 The four checks establish that the submitted full SHA matches the feature-branch tip, the tip has `lab-start` as its sole parent, the committed `help.txt` contains the exact support-hours line, and `main` remains at `lab-start`. The content check does not reject duplicate occurrences of the line or unrelated edits.
 

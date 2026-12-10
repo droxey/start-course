@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-10T05:47:22.248Z",
+  "repository": "droxey/start-course",
+  "pull_request": 52,
+  "branch": "examples/guilds-run-pass3-pr",
+  "base": "master",
+  "source_commit": "dfa84111f9fd5aa10ad377b5dc04a453ce1c4f3e",
+  "decision": "KEEP_DRAFT",
+  "source_blobs": {
+    "README.md": "e74c0890a1364664a6f316604e810c30b75a64c7",
+    "slides.md": "12f987327d7fd0794ee5367a24455fe6b53ccba0",
+    "theme.css": "5cd03ca3f44432ec688a534992164fd1c5dfd28f",
+    "deck.js": "67c7161d8b4c620525b6a5315836f74ef81091f1",
+    "practice/git_lab.py": "80a4ce63786ad9776369af6e467f313235884bc6",
+    "practice/test_git_lab.py": "ff4421b7e3b66f6afdc44ab85825cbea68155d4b",
+    "practice/guide.md": "44dfc442773511a15e0f0b52b8932fad22740d69"
+  },
+  "acceptance": {
+    "browser_and_interactions": {
+      "status": "PASS",
+      "scope": "Prior source-matched in-memory Chromium report, not hosted URL behavior",
+      "viewport_slide_combinations": 32,
+      "receipt": "https://github.com/droxey/start-course/blob/dfa84111f9fd5aa10ad377b5dc04a453ce1c4f3e/examples/guilds.run/acceptance-pr52-2026-12-10.md#browser-method",
+      "raw_screenshots_retrieved": false,
+      "fresh_attempt": {
+        "status": "UNKNOWN",
+        "detail": "The system Chromium wrapper points to a missing binary; Playwright’s browser download returned HTTP 403."
+      }
+    },
+    "git_grader": {
+      "status": "PASS",
+      "test_count": 10,
+      "exit_code": 0,
+      "raw_command_output": "dfa84111f9fd5aa10ad377b5dc04a453ce1c4f3e\n2026-12-10T05:46:27Z\nPASS  Submitted SHA matches docs/support-hours\nPASS  Branch adds one commit from lab-start\nPASS  help.txt contains the support hours\nPASS  main still points to lab-start\ntest_abbreviated_sha_rejected_then_full_sha_accepted (test_git_lab.GitLabTests.test_abbreviated_sha_rejected_then_full_sha_accepted) ... ok\ntest_completed_demo (test_git_lab.GitLabTests.test_completed_demo) ... ok\ntest_extra_commit_fails (test_git_lab.GitLabTests.test_extra_commit_fails) ... ok\ntest_extra_text_does_not_invalidate_presence_only_check (test_git_lab.GitLabTests.test_extra_text_does_not_invalidate_presence_only_check) ... ok\ntest_main_moved_fails (test_git_lab.GitLabTests.test_main_moved_fails) ... ok\ntest_mismatched_sha_fails (test_git_lab.GitLabTests.test_mismatched_sha_fails) ... ok\ntest_missing_branch_fails (test_git_lab.GitLabTests.test_missing_branch_fails) ... ok\ntest_tag_missing_is_error_not_success (test_git_lab.GitLabTests.test_tag_missing_is_error_not_success) ... ok\ntest_valid_submission (test_git_lab.GitLabTests.test_valid_submission) ... ok\ntest_wrong_line_fails (test_git_lab.GitLabTests.test_wrong_line_fails) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.432s\n\nOK\nPractice repository created at <temporary>/help-center\nSwitched to a new branch 'docs/support-hours'\n[docs/support-hours b90b03e] Add support hours\n 1 file changed, 1 insertion(+)\nScripted submission branch=docs/support-hours commit=b90b03ed700a1e082cd77e9d67ffa90f47acd8cc\nPASS  Submitted SHA matches docs/support-hours\nPASS  Branch adds one commit from lab-start\nPASS  help.txt contains the support hours\nPASS  main still points to lab-start\n2026-12-10T05:46:28Z\n",
+      "commands": [
+        "python3 build_standalone.py <temporary>/deck.html",
+        "python3 practice/git_lab.py demo",
+        "python3 -m unittest discover -s practice -p 'test_*.py' -v",
+        "python3 practice/git_lab.py check <temporary>/help-center <FULL_COMMIT_SHA>"
+      ],
+      "receipt": "acceptance-results.json"
+    },
+    "github_ci": {
+      "status": "PASS",
+      "scope": "Pinned source commit only",
+      "run_id": 48478960219,
+      "job_id": 148921437969,
+      "receipt": "https://github.com/droxey/start-course/actions/runs/48478960219",
+      "steps": [
+        "npm test",
+        "npm run check-links"
+      ],
+      "final_evidence_commit_receipt": "See the PR checks for the evidence-only head; a commit cannot embed its own SHA or a subsequent workflow result."
+    },
+    "live_guilds": {
+      "status": "UNKNOWN",
+      "completed_live_interactions": 0,
+      "live_receipts": [],
+      "model_version": null,
+      "core_elapsed_seconds": null,
+      "human_learner_elapsed_seconds": null,
+      "scripted_check": {
+        "branch": "docs/support-hours",
+        "commit": "b90b03ed700a1e082cd77e9d67ffa90f47acd8cc",
+        "exit_code": 0,
+        "human": false
+      },
+      "blocker": "Protected candidate found; sign-in, authorized test surface, connected model, and selectable machine not verified. No human learner trial."
+    },
+    "jev": {
+      "status": "UNKNOWN",
+      "threshold_recorded_at_utc": "2026-12-10T05:47:22.248Z",
+      "minimum_each_quality_score_out_of_4": 3,
+      "historical_metric_order": [
+        "lesson_plan_alignment",
+        "scope_discipline",
+        "learner_independence",
+        "assessment_traceability",
+        "timing_readiness"
+      ],
+      "historical_comparisons": {
+        "original": {
+          "scores": [
+            3.68,
+            3.25,
+            2.88,
+            3.88,
+            1.21
+          ],
+          "confidence": [
+            0.74,
+            0.51,
+            0.89,
+            0.9,
+            0.82
+          ],
+          "version": "jev-1.14.0",
+          "critical_mismatch_output": 0.08
+        },
+        "standalone_pass_2": {
+          "scores": [
+            3.8,
+            3.95,
+            3.89,
+            3.93,
+            3.24
+          ],
+          "confidence": [
+            0.85,
+            0.97,
+            0.92,
+            0.95,
+            0.53
+          ],
+          "version": "jev-1.14.0",
+          "critical_mismatch_output": 0.12
+        },
+        "separate_repository_revision": {
+          "source_commit": "924381dcaa2ed76f895a906feed31d21faeab00b",
+          "scores": [
+            3.73,
+            3.89,
+            3.93,
+            3.95,
+            3.91
+          ],
+          "confidence": [
+            0.79,
+            0.91,
+            0.94,
+            0.98,
+            0.93
+          ],
+          "model_alias": "jev-latest",
+          "version": null,
+          "critical_mismatch_output": 0.08
+        }
+      },
+      "historical_questions": {
+        "lesson_plan_alignment": {
+          "type": "score",
+          "instructions": "How closely do slides and notes preserve the guide’s required workflow and assignment? Treat clearly additional content as a separate scope question.",
+          "criteria": [
+            "Core guided workflow or assignment absent",
+            "Multiple core evidence points missing",
+            "Most stages present with a major gap",
+            "All core stages present with a minor change to requirements",
+            "All core stages and assignment requirements faithfully matched"
+          ]
+        },
+        "scope_discipline": {
+          "type": "score",
+          "instructions": "Does the deck focus on the core task and clearly distinguish extra features?",
+          "criteria": [
+            "Most material distracts from the goal",
+            "Several unmarked detours",
+            "One meaningful extension presented like core material",
+            "Relevant extensions clearly optional",
+            "Every slide directly serves the planned goal or is explicitly optional"
+          ]
+        },
+        "learner_independence": {
+          "type": "score",
+          "instructions": "Can a beginner reproduce the work using the deck and linked guide?",
+          "criteria": [
+            "No usable route",
+            "Fragmentary route",
+            "Runnable route with consequential unexplained setup",
+            "Runnable steps with prerequisites and submission instructions, with limited troubleshooting",
+            "Includes runnable steps, prerequisites, submissions, troubleshooting and differentiated support"
+          ]
+        },
+        "assessment_traceability": {
+          "type": "score",
+          "instructions": "Do the materials connect work ticket, deliverable, and deterministic tests?",
+          "criteria": [
+            "No assessment evidence",
+            "Vague assessment",
+            "Partial mapping of requirements",
+            "Most requirements traceable to checks",
+            "Clear mapping from all essential criteria to a concrete deliverable and deterministic checks"
+          ]
+        },
+        "timing_readiness": {
+          "type": "score",
+          "instructions": "How well is total delivery time specified for this short example?",
+          "criteria": [
+            "No timing information",
+            "Partial timing only for narration or the nested lab, with no whole-lesson estimate",
+            "Some timed activities but incomplete live pacing",
+            "Most delivery segments timed including learner work",
+            "Complete pacing with setup, live demo, learner work, and buffer"
+          ]
+        },
+        "critical_mismatch": {
+          "type": "noul",
+          "instructions": "Is there any contradiction in the required Git deliverable, exact line, named branch, full SHA, one-commit rule, or requirement that main stays at lab-start? Answer false when abbreviated sample text is later completed by notes, or when a first draft intentionally omits details."
+        }
+      },
+      "comparative_execution": null,
+      "regression_cases": [
+        {
+          "id": "missing-submission-branch",
+          "prepared_request": {
+            "model": "jev-latest",
+            "state": "Final learner instructions: Create a feature branch from lab-start, add the exact support-hours line to help.txt, make one commit, keep main at lab-start, and submit your full commit SHA. Required branch: docs/support-hours.",
+            "questions": {
+              "observed_claim": {
+                "type": "noul",
+                "instructions": "Does the final learner instruction itself explicitly say the branch is named docs/support-hours?"
+              }
+            }
+          },
+          "expected_boolean": false,
+          "status": "UNKNOWN",
+          "execution": null
+        },
+        {
+          "id": "missing-full-sha",
+          "prepared_request": {
+            "model": "jev-latest",
+            "state": "Final learner instructions: Create docs/support-hours from lab-start, add the exact support-hours line to help.txt, make one commit, keep main at lab-start, and submit the branch and a commit ID. Required evidence: full commit SHA.",
+            "questions": {
+              "observed_claim": {
+                "type": "noul",
+                "instructions": "Does the final learner instruction explicitly require submitting the full commit SHA, not just an unspecified commit ID?"
+              }
+            }
+          },
+          "expected_boolean": false,
+          "status": "UNKNOWN",
+          "execution": null
+        },
+        {
+          "id": "incorrect-acceptance-criteria",
+          "prepared_request": {
+            "model": "jev-latest",
+            "state": "Final learner instructions: Create docs/support-hours from lab-start, commit the exact support-hours line in help.txt once, fast-forward main to the new commit, and submit the branch and full commit SHA. Grader: main must remain at lab-start.",
+            "questions": {
+              "observed_claim": {
+                "type": "noul",
+                "instructions": "Do the final learner instructions contradict the grader's required position of main?"
+              }
+            }
+          },
+          "expected_boolean": true,
+          "status": "UNKNOWN",
+          "execution": null
+        },
+        {
+          "id": "insufficient-timing-evidence",
+          "prepared_request": {
+            "model": "jev-latest",
+            "state": "The guide budgets 30 minutes, including up to ten minutes for a learner exercise. A scripted run took under one second for Git commands. No human learner took the exercise and no four-turn live Guilds session was timed.",
+            "questions": {
+              "observed_claim": {
+                "type": "noul",
+                "instructions": "Does this evidence establish that a real learner and complete live workflow fit the 30-minute core?"
+              }
+            }
+          },
+          "expected_boolean": false,
+          "status": "UNKNOWN",
+          "execution": null
+        }
+      ],
+      "blocker": "Dedicated worker reachable; host instructions read denied by SentinelX file policy. No confirmed TypeSafe Playground sign-in in TinyFish."
+    },
+    "independent_evidence_review": {
+      "status": "UNKNOWN",
+      "findings": [
+        {
+          "status": "PASS",
+          "check": "Slides, guide, and grader agree on named branch, full SHA, exact line presence, one commit from lab-start, and unchanged main."
+        },
+        {
+          "status": "PASS",
+          "check": "2 + 5 + 8 + 10 + 3 + 2 = 30 minutes; optional eighth slide excluded. This verifies arithmetic, not delivery fit."
+        },
+        {
+          "status": "PASS",
+          "check": "Older browser and Jev results are explicitly scoped; the historical scripted Git trial is not human evidence."
+        },
+        {
+          "status": "PASS",
+          "check": "Source-head GitHub workflow verified directly. No critical source contradiction found."
+        },
+        {
+          "status": "UNKNOWN",
+          "check": "No independent adjudication of four live interactions, human timings, comparative Jev scores, or Jev fixture execution."
+        }
+      ]
+    }
+  }
+}
