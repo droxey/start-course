@@ -68,6 +68,19 @@ test("hands-on, early author notes, and banned words drop points", () => {
   assert.ok(result.total < 10);
 });
 
+test("author heading outside an open details block fails the authors check", () => {
+  const lesson = good.replace(
+    "<details>\n<summary>For Curriculum Authors</summary>\n\n## For Curriculum Authors",
+    "## For Curriculum Authors\n\n<details>\n<summary>For Curriculum Authors</summary>",
+  );
+  const result = scoreLesson({
+    lesson,
+    sidebar: "- [Environment variables](lessons/env-vars.md)",
+  });
+  const byId = Object.fromEntries(result.checks.map((check) => [check.id, check.pass]));
+  assert.equal(byId.authors, false);
+});
+
 test("condition snapshots keep the pre-registered byte sizes", () => {
   assert.equal(statSync("audit/poteto-2026-12-06/conditions/B.md").size, 1685);
   assert.equal(statSync("audit/poteto-2026-12-06/conditions/C.md").size, 197);

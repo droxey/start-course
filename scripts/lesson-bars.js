@@ -48,12 +48,14 @@ function scoreLesson({ lesson, sidebar }) {
   const authorAt = text.indexOf("## For Curriculum Authors");
   const detailsOpen = authorAt === -1 ? -1 : text.lastIndexOf("<details>", authorAt);
   const detailsClose = authorAt === -1 ? -1 : text.indexOf("</details>", authorAt);
+  const closedBefore = authorAt === -1 ? -1 : text.lastIndexOf("</details>", authorAt);
   add(
     "authors",
     resourcesAt !== -1 &&
       authorAt > resourcesAt &&
       detailsOpen !== -1 &&
       detailsOpen < authorAt &&
+      closedBefore < detailsOpen &&
       detailsClose > authorAt,
   );
   add(
