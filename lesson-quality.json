@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "scopes": [
+    {
+      "root": ".",
+      "profile": "acs",
+      "lessons": [],
+      "legacy": []
+    },
+    {
+      "root": "examples/transfotech",
+      "profile": "transfotech",
+      "legacy": [],
+      "lessons": [
+        {
+          "path": "lessons/ticket-intake.md",
+          "officialSources": [
+            "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
+            "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase"
+          ],
+          "recording": {
+            "status": "planned"
+          },
+          "objectives": [
+            {
+              "id": "O1",
+              "checks": [
+                "trim",
+                "normalize"
+              ]
+            },
+            {
+              "id": "O2",
+              "checks": [
+                "blank",
+                "invalid",
+                "types"
+              ]
+            }
+          ],
+          "grader": "labs/ticket-intake/grade.cjs",
+          "rubric": "labs/ticket-intake/rubric.json",
+          "graderTest": "labs/ticket-intake/grade.test.cjs"
+        }
+      ]
+    }
+  ]
+}
