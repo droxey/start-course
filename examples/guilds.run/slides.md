@@ -28,18 +28,18 @@ Notes:
 
 **Show.** Read the issue title and point to the exact line. The issue and chat replies in this deck are teaching examples. The Git verification runs against a local practice repository. The live walkthrough uses the open-source guilds.run app with a connected model.
 
-**Delivery plan · rehearsal target.** Allow 30 minutes for the core walkthrough, with a running Guilds instance, connected model, selectable machine, Python 3, Git 2.28+, and a Bash-compatible terminal ready before the session. If the deck's local server occupies one terminal, prepare a second terminal in the bundle's main folder for the Git commands. This estimate has not been validated in a learner rehearsal. Narration belongs inside the segments below; do not add its duration again.
+**Delivery plan · rehearsal target.** Allow 30 minutes for the core walkthrough, with a running Guilds instance, connected model, selectable machine, Python 3, Git 2.28+, and a Bash-compatible terminal ready before the session. If the deck's local server occupies one terminal, prepare a second terminal in the bundle's main folder for the Git commands. This estimate has not been validated in a learner rehearsal. Narration belongs inside the segments below. Do not add its duration again.
 
 | Minutes | Activity |
 | --- | --- |
-| 0–2 | Introduce the ticket and required evidence |
-| 2–7 | Create the roles and save their Tasks |
-| 7–15 | Draft, review, inspect, revise, and demonstrate the Git checks |
-| 15–25 | Learners complete the Git exercise and run the checker |
-| 25–28 | Review submitted evidence and debrief |
-| 28–30 | Buffer for a slow response or a failed check |
+| 0 to 2 | Introduce the ticket and required evidence |
+| 2 to 7 | Create the roles and save their Tasks |
+| 7 to 15 | Draft, review, inspect, revise, and demonstrate the Git checks |
+| 15 to 25 | Learners complete the Git exercise and run the checker |
+| 25 to 28 | Review submitted evidence and debrief |
+| 28 to 30 | Buffer for a slow response or a failed check |
 
-The first seven slides form the core route. The final reuse slide is optional and needs 3–5 additional minutes. Installation, machine connection, and account/model setup need separate time. The Git demonstration is inside the 7–15 minute block; the following ten minutes are for learner work. The live block contains four sequential model replies. Record their times along with the inspection and demonstration. The two-minute buffer is shared across the session and can be spent earlier if needed. Once it is exhausted, use the fixed samples, identify unfinished live steps, and preserve the learner-work block. Use `practice/guide.md` for the same schedule, learner routes, and recovery steps. Rehearse with the intended setup and adjust this plan before promising a delivery time.
+The first seven slides form the core route. The final reuse slide is optional and needs 3 to 5 additional minutes. Installation, machine connection, and account/model setup need separate time. The Git demonstration is inside the 7 to 15 minute block. The following ten minutes are for learner work. The live block contains four sequential model replies. Record their times along with the inspection and demonstration. The two-minute buffer is shared across the session and can be spent earlier if needed. Once it is exhausted, use the fixed samples, identify unfinished live steps, and preserve the learner-work block. Use `practice/guide.md` for the same schedule, learner routes, and recovery steps. Rehearse with the intended setup and adjust this plan before promising a delivery time.
 
 **Sources**
 
@@ -269,11 +269,11 @@ Notes:
 
 “Look at the first draft and predict the two items the reviewer will flag. Now check it. The replay checks the same two pieces of evidence each time. Switch to the revision and see which exact wording passes. To do this with a live guild, start with the two saved Tasks, tag the planner with the issue, and send the draft to the reviewer. Before you call the assignment ready, open the reviewer’s run and point to the evidence. For a stretch, sketch a new one-line ticket and explain which checker rules would need to change.”
 
-**Show.** Give learners a moment to predict the result. Click **Check first draft**, then **Check revision**. Ask one learner to point to the branch name and another to the request for the full SHA. For hands-on work, give them `practice/guide.md` from the source bundle. Slides 2–6 carry the setup, Tasks, messages, and expected checks.
+**Show.** Give learners a moment to predict the result. Click **Check first draft**, then **Check revision**. Ask one learner to point to the branch name and another to the request for the full SHA. For hands-on work, give them `practice/guide.md` from the source bundle. Slides 2 to 6 carry the setup, Tasks, messages, and expected checks.
 
-**Choose a route.** Learners who want support can use the fixed draft and reference commands in the guide, then submit the same branch name and full SHA as everyone else. Learners ready for a stretch can propose a new one-line ticket and explain which checker rules would need to change. Keep that design exercise separate from the checked support-hours submission; the supplied checker is specific to this ticket.
+**Choose a route.** Learners who want support can use the fixed draft and reference commands in the guide, then submit the same branch name and full SHA as everyone else. Learners ready for a stretch can propose a new one-line ticket and explain which checker rules would need to change. Keep that design exercise separate from the checked support-hours submission. The supplied checker is specific to this ticket.
 
-**Debrief.** Ask learners to show the named branch, full submitted SHA, and checker output. If live model wording differs, assess the actual draft against the two reviewer criteria or use the fixed draft to reproduce the teaching case. The offline replay practices the review criteria; it does not demonstrate a live Guilds run. Use the guide’s recovery steps for unavailable prerequisites or failed Git checks.
+**Debrief.** Ask learners to show the named branch, full submitted SHA, and checker output. If live model wording differs, assess the actual draft against the two reviewer criteria or use the fixed draft to reproduce the teaching case. The offline replay practices the review criteria. It does not demonstrate a live Guilds run. Use the guide’s recovery steps for unavailable prerequisites or failed Git checks.
 
 **Sources**
 
@@ -284,7 +284,7 @@ Notes:
 
 <!-- .slide: id="save" -->
 
-<p class="optional-label">Optional extension · allow 3–5 extra minutes</p>
+<p class="optional-label">Optional extension · allow 3 to 5 extra minutes</p>
 
 ## Reuse the approved lab
 
