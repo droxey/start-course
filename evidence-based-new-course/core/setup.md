@@ -58,6 +58,15 @@ Do not invent a date, link, or credit line.
 Leave the token in place until you know the fact.
 Do not publish a page with tokens still in it.
 
+### Placeholder checklist
+
+- [ ] Course title, name, description, why, instructor, and email are filled.
+- [ ] Delivery, weeks, sessions, credits, outcomes, and prerequisites are filled.
+- [ ] Start, end, meeting days, meeting time, session dates, and holidays are real.
+- [ ] Lesson titles, concepts, tutorial, and retry window are filled.
+- [ ] Submission place, system, URL, recordings, GitHub org, and repo are real.
+- [ ] A final token search finds no token on a page students will see.
+
 ## Lock the course choices
 
 1. Read the defaults in the [pack index](../README.md).
