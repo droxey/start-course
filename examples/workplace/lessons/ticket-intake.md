@@ -58,7 +58,7 @@ Open a copy of the starter. In 25 minutes, implement the title and priority chec
 
 ## Step-by-step guide
 
-1. Open [starter.cjs](../labs/ticket-intake/starter.cjs) in the provided lab folder. Copy it to `submission.cjs` in that folder. Keep the export named `normalizeTicket`.
+1. Open [starter.cjs](/examples/workplace/labs/ticket-intake/starter.cjs ':ignore') in the provided lab folder. Copy it to `submission.cjs` in that folder. Keep the export named `normalizeTicket`.
 2. From the lab folder, run `node grade.cjs submission.cjs`. The starter intentionally fails valid-input checks. Each failed check includes a correction hint.
 3. Before reading fields, use the null, object and array checks in the starter. Verify both fields have type string. Return null when either check fails.
 4. Create two new local values: trim the title, and trim then lowercase the priority. Do not assign into the original input.
@@ -96,7 +96,7 @@ Submit `submission.cjs` and `reflection.md` through the course's approved submis
 
 ## Grading and feedback
 
-[Core rubric](../labs/ticket-intake/rubric.json) and [grader](../labs/ticket-intake/grade.cjs) are provided. In the lab folder run `node grade.cjs submission.cjs` for JSON feedback; the command exits nonzero if any core check fails.
+[Core rubric](/examples/workplace/labs/ticket-intake/rubric.json ':ignore') and [grader](/examples/workplace/labs/ticket-intake/grade.cjs ':ignore') are provided. In the lab folder run `node grade.cjs submission.cjs` for JSON feedback; the command exits nonzero if any core check fails.
 
 O1 is assessed by `trim` and `normalize`; O2 by `blank`, `invalid` and `types`. Each check is worth 20 points. The shared done bar is 100/100 for deterministic tests. A short instructor check of the reflection and a fresh-input explanation verifies understanding; do not infer understanding from a passing test suite alone. The optional stretch test is reported separately.
 

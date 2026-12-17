@@ -11,7 +11,7 @@ const base = path.join(root,scope.root);
 const rubric = require("../examples/workplace/labs/ticket-intake/rubric.json");
 const lesson = fs.readFileSync(path.join(base,spec.path),"utf8");
 const sidebar = fs.readFileSync(path.join(base,"_sidebar.md"),"utf8");
-const trans = overrides => validateLesson({lesson,sidebar,spec,rubric,profile:"workplace",...overrides});
+const trans = overrides => validateLesson({lesson,sidebar,spec,rubric,profile:"workplace",prefix:scope.root,...overrides});
 const check = (r,id) => r.checks.find(c=>c.id===id).pass;
 const bash = "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html";
 const docs = "https://git-scm.com/docs/git-status";
@@ -88,18 +88,22 @@ test("invalid profile or escaping lesson path fails closed",t=>{
   const dir=tempRepo(t); manifest(dir,[{...acsInput.spec,path:"../outside.md"}]); assert.throws(()=>run(dir),/Invalid or duplicate/);
   fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"typo",lessons:[],legacy:[]}]})); assert.throws(()=>run(dir),/Invalid scope/);
 });
+test("reference definitions elsewhere in the lesson count for required sections",()=>{
+  const moved = lesson.replace(/^\[([^\]]+)\]: (https:\/\/\S+)$/gm,"").replace("## Objectives",spec.officialSources.map((u,i)=>`[src${i}]: ${u}`).join("\n")+"\n\n## Objectives").replace(/\]\((https:\/\/developer\.mozilla[^)]*)\)/g,(m,u)=>`][src${spec.officialSources.indexOf(u)}]`);
+  assert.equal(check(trans({lesson:moved}),"official"),true);
+});
 test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);assert.equal(report.results.length,1);});
 test("missing grader link and broken grader smoke test prevent approval",t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"lesson-graders-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  fs.cpSync(base,dir,{recursive:true});
+  const scoped=path.join(dir,scope.root); fs.cpSync(base,scoped,{recursive:true});
   const localSpec={...spec};
-  fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"workplace",lessons:[localSpec],legacy:[]}]}));
-  const file=path.join(dir,spec.path);
-  fs.writeFileSync(file,lesson.replace("[grader](../labs/ticket-intake/grade.cjs)","grader"));
+  fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:scope.root,profile:"workplace",lessons:[localSpec],legacy:[]}]}));
+  const file=path.join(scoped,spec.path);
+  fs.writeFileSync(file,lesson.replace(/\[grader\]\([^)]*\)/,"grader"));
   assert.equal(run(dir).pass,false);
   fs.writeFileSync(file,lesson);
-  fs.writeFileSync(path.join(dir,spec.graderTest),'throw Error("broken authored test");\n');
+  fs.writeFileSync(path.join(scoped,spec.graderTest),'throw Error("broken authored test");\n');
   const report=run(dir,{verifyGraders:true});
   assert.equal(report.pass,false); assert.equal(check(report.results[0],"grader-smoke-test"),false);
 });
