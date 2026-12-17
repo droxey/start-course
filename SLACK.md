@@ -20,7 +20,7 @@ Before day 1: create the channel if needed, then **invite students** to `#cs-xxx
 
 - `#cs-*` and `#general` — student-facing
 - `#faculty-cs` — faculty only (administrators watch — extra care)
-- Assume other Slack users are students unless known otherwise (e.g. a faculty member is faculty)
+- Assume other Slack users are students unless known otherwise (for example, a faculty member you already know)
 
 ## Send Guardrails
 
