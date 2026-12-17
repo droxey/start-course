@@ -1,0 +1,2 @@
+- [Example syllabus](README.md)
+- [Normalize incoming support tickets](lessons/ticket-intake.md)

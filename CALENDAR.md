@@ -5,7 +5,7 @@ Instructor/agent ops for CS class recurrence on the teaching/work calendar. Not 
 ## Hard Rules
 
 1. **Timezone:** Sheet/baseline times are Pacific. Create events in `America/Los_Angeles`.
-2. **Always invite:** `371368+droxey@users.noreply.github.com`.
+2. **Always invite:** the instructor's university address (`INSTRUCTOR_EMAIL`). Keep the real address out of this public repo.
 3. **Title:** space form — `CS 4210` (not `CS-4210`). When matching events, treat space and dash as equivalent.
 4. **Video:** Zoom only — never Google Meet. Use the standing personal Zoom room when that is the class room.
 5. **Description must include:**
@@ -18,7 +18,7 @@ Instructor/agent ops for CS class recurrence on the teaching/work calendar. Not 
 ## Do Not
 
 - Put Google Meet conference data on class events
-- Skip the example.edu invite
+- Skip the `INSTRUCTOR_EMAIL` invite
 - Leave holiday meetings on the series without EXDATE
 - Put these ops rules in learner-facing README or lesson bodies
 

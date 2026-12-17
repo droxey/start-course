@@ -8,7 +8,7 @@
       "legacy": []
     },
     {
-      "root": "examples/workplace",
+      "root": "examples/workplace-intake",
       "profile": "workplace",
       "legacy": [],
       "lessons": [

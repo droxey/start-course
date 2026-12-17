@@ -5,10 +5,10 @@ const os = require("node:os");
 const path = require("node:path");
 const { validateLesson, run, lessonTargets } = require("./lesson-quality");
 const root = path.resolve(__dirname,"..");
-const scope = require("../lesson-quality.json").scopes[1];
+const scope = require("../lesson-quality-gate.json").scopes[1];
 const spec = scope.lessons[0];
 const base = path.join(root,scope.root);
-const rubric = require("../examples/workplace/labs/ticket-intake/rubric.json");
+const rubric = require("../examples/workplace-intake/labs/ticket-intake/rubric.json");
 const lesson = fs.readFileSync(path.join(base,spec.path),"utf8");
 const sidebar = fs.readFileSync(path.join(base,"_sidebar.md"),"utf8");
 const trans = overrides => validateLesson({lesson,sidebar,spec,rubric,profile:"workplace",prefix:scope.root,...overrides});
@@ -73,7 +73,7 @@ function tempRepo(t) {
   fs.writeFileSync(path.join(dir,acsInput.spec.path),acsInput.lesson);
   return dir;
 }
-function manifest(dir,lessons=[],legacy=[]){fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"cs",lessons,legacy}]}));}
+function manifest(dir,lessons=[],legacy=[]){fs.writeFileSync(path.join(dir,"lesson-quality-gate.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"cs",lessons,legacy}]}));}
 test("published lessons cannot silently bypass registration",t=>{
   const dir=tempRepo(t); manifest(dir); assert.equal(run(dir).pass,false);
   manifest(dir,[acsInput.spec]); assert.equal(run(dir).pass,true);
@@ -86,7 +86,7 @@ test("explicit CS legacy migration exception requires a reason",t=>{
 });
 test("invalid profile or escaping lesson path fails closed",t=>{
   const dir=tempRepo(t); manifest(dir,[{...acsInput.spec,path:"../outside.md"}]); assert.throws(()=>run(dir),/Invalid or duplicate/);
-  fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"typo",lessons:[],legacy:[]}]})); assert.throws(()=>run(dir),/Invalid scope/);
+  fs.writeFileSync(path.join(dir,"lesson-quality-gate.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"typo",lessons:[],legacy:[]}]})); assert.throws(()=>run(dir),/Invalid scope/);
 });
 test("reference definitions elsewhere in the lesson count for required sections",()=>{
   const moved = lesson.replace(/^\[([^\]]+)\]: (https:\/\/\S+)$/gm,"").replace("## Objectives",spec.officialSources.map((u,i)=>`[src${i}]: ${u}`).join("\n")+"\n\n## Objectives").replace(/\]\((https:\/\/developer\.mozilla[^)]*)\)/g,(m,u)=>`][src${spec.officialSources.indexOf(u)}]`);
@@ -94,16 +94,17 @@ test("reference definitions elsewhere in the lesson count for required sections"
 });
 test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);assert.equal(report.results.length,1);});
 test("missing grader link and broken grader smoke test prevent approval",t=>{
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"lesson-graders-"));
-  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const dir=tempRepo(t);
   const scoped=path.join(dir,scope.root); fs.cpSync(base,scoped,{recursive:true});
   const localSpec={...spec};
-  fs.writeFileSync(path.join(dir,"lesson-quality.json"),JSON.stringify({version:1,scopes:[{root:scope.root,profile:"workplace",lessons:[localSpec],legacy:[]}]}));
+  fs.writeFileSync(path.join(dir,"lesson-quality-gate.json"),JSON.stringify({version:1,scopes:[{root:".",profile:"cs",lessons:[acsInput.spec],legacy:[]},{root:scope.root,profile:"workplace",lessons:[localSpec],legacy:[]}]}));
+  assert.equal(run(dir).pass,true);
   const file=path.join(scoped,spec.path);
   fs.writeFileSync(file,lesson.replace(/\[grader\]\([^)]*\)/,"grader"));
-  assert.equal(run(dir).pass,false);
+  const noLink=run(dir);
+  assert.equal(noLink.pass,false); assert.equal(check(noLink.results.find(r=>r.scope===scope.root),"grading-links"),false);
   fs.writeFileSync(file,lesson);
   fs.writeFileSync(path.join(scoped,spec.graderTest),'throw Error("broken authored test");\n');
   const report=run(dir,{verifyGraders:true});
-  assert.equal(report.pass,false); assert.equal(check(report.results[0],"grader-smoke-test"),false);
+  assert.equal(report.pass,false); assert.equal(check(report.results.find(r=>r.scope===scope.root),"grader-smoke-test"),false);
 });

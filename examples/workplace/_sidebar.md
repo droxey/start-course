@@ -1,2 +1,1 @@
-- [Example syllabus](/examples/workplace/README.md)
-- [Normalize incoming support tickets](/examples/workplace/lessons/ticket-intake.md)
+- [Prioritize a support queue](lessons/support-triage.md)

@@ -1,9 +1,14 @@
-# Workplace lesson example
+# Workplace example syllabus
 
-Proposed Phase 1 module: service-desk intake. This is an authoring example, not an approved syllabus or a scheduled class.
+Illustrative curriculum and lesson assets; not the final academy syllabus.
 
-| Session | Topic | Portfolio artifact |
-| --- | --- | --- |
-| Sample | [Normalize incoming support tickets](/examples/workplace/lessons/ticket-intake.md) | Reusable ticket validation function |
+- [Support queue lesson](lessons/support-triage.md)
+- [Course plan and practice budget](curriculum-plan.json)
 
-The example lives separately from the CS starter. Use the proposed Workplace template and register new published lessons in the lesson-quality manifest.
+## Class Recordings
+
+[Class recordings folder](https://example.com/RECORDINGS_URL) (placeholder; replace with the actual course recording link at the first class).
+
+## Assignments
+
+Use the supplied unit tests and Docker grading instructions. No submission platform is prescribed.
