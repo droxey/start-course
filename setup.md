@@ -21,7 +21,7 @@ This file is for instructors and agents standing up a course repo. It is not a p
 | `COURSE_DESCRIPTION` | meta description, syllabus pitch | one paragraph |
 | `COURSE_WHY` | `README.md` why block | one paragraph |
 | `COURSE_INSTRUCTOR` | author meta | `Dani Roxberry` |
-| `INSTRUCTOR_EMAIL` | author meta | `dani@musexmachine.com` |
+| `INSTRUCTOR_EMAIL` | author meta | `instructor@example.com` |
 | `COURSE_KEYWORDS` | meta keywords | `docker, devops, deployment` |
 | `COURSE_DELIVERY` | `README.md` specifics | `online` or `in-person` |
 | `COURSE_WEEKS` | `README.md` specifics | `7` |

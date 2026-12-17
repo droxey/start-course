@@ -82,7 +82,7 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 ### Calendar
 
-- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite danielle.roxberry@dominican.edu; title `ACS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
+- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite `INSTRUCTOR_EMAIL`; title `ACS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
 - **Reason:** Dani interview + prior standing calendar rules.
 - **Canon:** CALENDAR.md; acs-google-calendar-class-series.
 

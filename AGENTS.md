@@ -9,3 +9,5 @@ Run `npm run check-links`.
 Before writing any student-facing or public prose (lessons, slides, rubrics, feedback, email, chat, captions, scripts, social posts), read `agents_write_public_content.md`.
 
 Follow [UNIVERSAL_WORKFLOW.md](UNIVERSAL_WORKFLOW.md) for project work. Sections B and C apply globally. Section A stays project-specific. Existing approval gates in that file control conflicts.
+
+This repo is public. Never commit personal data, company names, or secrets. Run `npm install` once so `.githooks/` blocks them at commit time; CI (`pii-gate`) blocks them again. Use `instructor@example.com`-style placeholders. Keep the company/person denylist in the untracked `.pii-denylist` file, never in the tree. Run `npm run check-pii` to scan every tracked file.

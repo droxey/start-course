@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks commits that add personal data, denylisted names, or secrets.
+# Installed by `npm install` (core.hooksPath=.githooks).
+set -e
+root=$(git rev-parse --show-toplevel)
+node "$root/scripts/pii-scan.js" --staged
+if [ -z "$GITLEAKS_SKIP" ] && command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner "$root" \
+    || gitleaks protect --staged --redact --no-banner
+fi
