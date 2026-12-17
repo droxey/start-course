@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks commit messages that contain personal data, denylisted names, or secrets.
+set -e
+root=$(git rev-parse --show-toplevel)
+node "$root/scripts/pii-scan.js" --message "$1"
