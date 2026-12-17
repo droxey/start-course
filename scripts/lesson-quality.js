@@ -52,14 +52,16 @@ function section(lines, title) {
   while (end < lines.length && !(heading(lines[end])?.level <= 2)) end++;
   return { line: start + 1, body: lines.slice(start + 1, end).join("\n").trim() };
 }
-function targets(text) {
-  const visible = visibleLines(text).map(line=>line.replace(/(`+).*?\1/g,""));
+function targets(text, definitionsText = text) {
+  const clean = value => visibleLines(value).map(line=>line.replace(/(`+).*?\1/g,""));
   const refs = new Map(), body = [];
   const normalizeLabel = label => label.trim().replace(/\s+/g," ").toLowerCase();
-  for (const line of visible) {
-    const def = line.match(/^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?/);
-    if (def) refs.set(normalizeLabel(def[1]),def[2]); else body.push(line);
+  const definition = line => line.match(/^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?/);
+  for (const line of clean(definitionsText)) {
+    const def = definition(line);
+    if (def && !refs.has(normalizeLabel(def[1]))) refs.set(normalizeLabel(def[1]),def[2]);
   }
+  for (const line of clean(text)) if (!definition(line)) body.push(line);
   const found = [];
   for (const line of body) {
     const inline = /(?<!!)\[([^\]\n]+)\]\(\s*<?([^>\s)]+)>?(?:\s+["'][^"']*["'])?\s*\)/g;
@@ -72,18 +74,23 @@ function targets(text) {
   }
   return found;
 }
-function lessonTargets(text) {
-  const local = targets(text).filter(t=>! /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(t)).map(t => {
-    const clean = t.split(/[?#]/)[0];
-    try { return path.posix.normalize(decodeURIComponent(clean)).replace(/^\//,""); }
-    catch { return path.posix.normalize(clean).replace(/^\//,""); }
-  });
+function scopePath(target, prefix = "") {
+  const clean = target.replace(/^#(?=\/)/,"").split(/[?#]/)[0];
+  let decoded = clean;
+  try { decoded = decodeURIComponent(clean); } catch {}
+  const normalized = path.posix.normalize(decoded);
+  if (!normalized.startsWith("/")) return normalized;
+  const rooted = normalized.slice(1);
+  return prefix && rooted.startsWith(`${prefix}/`) ? rooted.slice(prefix.length + 1) : rooted;
+}
+function lessonTargets(text, prefix = "") {
+  const local = targets(text).filter(t=>! /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(t) && !/^#(?!\/)/.test(t)).map(t => scopePath(t,prefix)).map(t => /\.[a-z0-9]+$/i.test(t) ? t : `${t}.md`);
   return [...new Set(local.filter(t=>t.startsWith("lessons/") && /\.md$/i.test(t) && t !== "lessons/README.md"))];
 }
 function isHttps(value) {
   try { return new URL(value).protocol === "https:"; } catch { return false; }
 }
-function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = false }) {
+function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = false, prefix = "" }) {
   if (!Object.hasOwn(PROFILES, profile)) throw Error(`Unknown lesson profile: ${profile}`);
   const policy = PROFILES[profile];
   const lines = visibleLines(lesson), text = lines.join("\n"), checks = [];
@@ -113,9 +120,9 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
   }
   const placeholders = String(lesson).match(/\b(?:LESSON_TITLE|CONCEPT_\d+|TODO|TBD|RECORDINGS_URL|COURSE_[A-Z_]+)\b/g) || [];
   add("placeholders", placeholders.length === 0, placeholders, "Replace authoring tokens; recording may be explicitly planned.");
-  add("sidebar", lessonTargets(sidebar).includes(spec.path), spec.path, "Link the exact lesson path in the scope sidebar.");
+  add("sidebar", lessonTargets(sidebar,prefix).includes(spec.path), spec.path, "Link the exact lesson path in the scope sidebar.");
   const approved = spec.officialSources;
-  const found = targets(resources?.body || "");
+  const found = targets(resources?.body || "", lesson);
   add("official", Array.isArray(approved) && approved.length > 0 && approved.every(url => isHttps(url) && found.includes(url)), found, "Declare topic-specific authoritative HTTPS URLs and link them under Additional Resources.");
   if (profile === "transfotech") {
     const agenda = agendaLine < 0 ? "" : section(lines, heading(lines[agendaLine]).title)?.body || "";
@@ -144,7 +151,7 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
     add("objective-traceability", objectiveIds.length > 0 && sameSet(objectiveIds,mapIds) && mappings.every(o => Array.isArray(o.checks) && o.checks.length > 0) && sameSet(checkIds,ids), { objectives: objectiveIds, checks: ids }, "Map every objective to unique rubric check IDs, and cover every core check.");
     add("rubric", criteria.length > 0 && new Set(ids).size === ids.length && criteria.every(c => typeof c.id === "string" && c.id && Number.isInteger(c.points) && c.points > 0 && typeof c.feedback === "string" && c.feedback.trim()) && criteria.reduce((n,c)=>n+c.points,0) === 100, ids, "Define unique checks totaling 100 with actionable feedback.");
     const recording = section(lines, "Recording")?.body || "";
-    const recorded = spec.recording?.status === "available" && isHttps(spec.recording.url) && targets(recording).includes(spec.recording.url);
+    const recorded = spec.recording?.status === "available" && isHttps(spec.recording.url) && targets(recording, lesson).includes(spec.recording.url);
     add("recording", recorded || (!delivered && spec.recording?.status === "planned" && /recording will be posted/i.test(recording)), spec.recording?.status, "Declare planned recording before class; link the actual recording after delivery.");
   }
   return { profile, path: spec.path, pass: checks.every(c => c.pass), checks };
@@ -173,7 +180,8 @@ function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
     if (scope.profile !== "acs" && scope.legacy.length) throw Error("Legacy exceptions are ACS-only");
     const sidebar = fs.readFileSync(resolveInside(dir,"_sidebar.md"),"utf8");
     const syllabus = fs.readFileSync(resolveInside(dir,"README.md"),"utf8");
-    const linked = new Set([...lessonTargets(sidebar), ...lessonTargets(syllabus)]);
+    const prefix = path.relative(root,dir).split(path.sep).join("/");
+    const linked = new Set([...lessonTargets(sidebar,prefix), ...lessonTargets(syllabus,prefix)]);
     const registered = new Set();
     for (const item of [...scope.lessons,...scope.legacy]) {
       if (!/^lessons\/[a-zA-Z0-9_-]+\.md$/.test(item.path) || registered.has(item.path)) throw Error(`Invalid or duplicate lesson: ${item.path}`);
@@ -194,13 +202,13 @@ function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
         graderTest = resolveInside(dir,spec.graderTest);
         if (!fs.statSync(graderTest).isFile() || !/\.test\.(?:c?js|mjs)$/.test(graderTest)) throw Error(`Invalid grader test: ${spec.graderTest}`);
       }
-      const result = validateLesson({ lesson, sidebar, spec, profile: scope.profile, rubric, delivered });
-      const scheduled = lessonTargets(syllabus).includes(spec.path);
+      const result = validateLesson({ lesson, sidebar, spec, profile: scope.profile, rubric, delivered, prefix });
+      const scheduled = lessonTargets(syllabus,prefix).includes(spec.path);
       result.checks.push({ id: "syllabus", pass: scheduled, evidence: spec.path, fix: "Link the lesson from the syllabus." });
       result.pass = result.pass && scheduled;
       if (scope.profile === "transfotech") {
-        const gradingLinks = targets(section(visibleLines(lesson),"Grading and feedback")?.body || "");
-        const expectedLinks = [spec.grader,spec.rubric].map(p => path.posix.relative(path.posix.dirname(spec.path),p));
+        const gradingLinks = targets(section(visibleLines(lesson),"Grading and feedback")?.body || "", lesson).map(t => /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(t) ? t : t.startsWith("/") || t.startsWith("#/") ? scopePath(t,prefix) : path.posix.normalize(path.posix.join(path.posix.dirname(spec.path),scopePath(t))));
+        const expectedLinks = [spec.grader,spec.rubric];
         const linksOK = expectedLinks.every(p => gradingLinks.includes(p));
         result.checks.push({ id: "grading-links", pass: linksOK, evidence: expectedLinks, fix: "Link the declared grader and rubric from the grading section." });
         result.pass = result.pass && linksOK;
