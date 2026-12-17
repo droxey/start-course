@@ -9,7 +9,7 @@ const checks = {
   },
   normalize(fn) {
     for (const priority of ["LOW", "Medium", " HiGh "]) {
-      const input = { title: "Queue ticket", priority, other: "ignored" };
+      const input = { title: "  Queue ticket  ", priority, other: "ignored" };
       const snapshot = structuredClone(input);
       const result = fn(input);
       assert.deepEqual(input, snapshot, "Do not mutate the input");

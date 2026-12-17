@@ -8,7 +8,7 @@
       "legacy": []
     },
     {
-      "root": "examples/transfotech",
+      "root": "examples/transfotech-intake",
       "profile": "transfotech",
       "legacy": [],
       "lessons": [

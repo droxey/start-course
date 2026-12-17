@@ -21,7 +21,7 @@ This file is for instructors and agents standing up a course repo. It is not a p
 | `COURSE_DESCRIPTION` | meta description, syllabus pitch | one paragraph |
 | `COURSE_WHY` | `README.md` why block | one paragraph |
 | `COURSE_INSTRUCTOR` | author meta | `Dani Roxberry` |
-| `INSTRUCTOR_EMAIL` | author meta | `dani@musexmachine.com` |
+| `INSTRUCTOR_EMAIL` | author meta | `instructor@example.com` |
 | `COURSE_KEYWORDS` | meta keywords | `docker, devops, deployment` |
 | `COURSE_DELIVERY` | `README.md` specifics | `online` or `in-person` |
 | `COURSE_WEEKS` | `README.md` specifics | `7` |
@@ -71,6 +71,10 @@ Copy `templates/LESSON_TEMPLATE.md` → `lessons/<topic_name>.md` (kebab or shor
 Link every published lesson from `_sidebar.md` after the file exists. Do not add a syllabus link to a path that is not on disk yet.
 
 `test/sample-course/` is a filled proof that tokens can be replaced. Its lesson bodies are historical — they do not match today's bars. Do not author a new course from those modules.
+
+## Instructor examples
+
+- [Build your first guild](examples/guilds.run/README.md) includes an editable Reveal.js deck, speaker notes, and a runnable Git lab.
 
 ## Lesson instructor notes
 

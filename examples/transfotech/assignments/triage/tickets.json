@@ -1,0 +1,6 @@
+[
+  { "id": "A", "status": "open", "priority": 2 },
+  { "id": "B", "status": "closed", "priority": 1 },
+  { "id": "C", "status": "open", "priority": 1 },
+  { "id": "D", "status": "open", "priority": 1 }
+]

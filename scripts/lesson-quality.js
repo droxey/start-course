@@ -81,7 +81,8 @@ function scopePath(target, prefix = "") {
   const normalized = path.posix.normalize(decoded);
   if (!normalized.startsWith("/")) return normalized;
   const rooted = normalized.slice(1);
-  return prefix && rooted.startsWith(`${prefix}/`) ? rooted.slice(prefix.length + 1) : rooted;
+  if (!prefix) return rooted;
+  return rooted.startsWith(`${prefix}/`) ? rooted.slice(prefix.length + 1) : `../${rooted}`;
 }
 function lessonTargets(text, prefix = "") {
   const local = targets(text).filter(t=>! /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(t) && !/^#(?!\/)/.test(t)).map(t => scopePath(t,prefix)).map(t => /\.[a-z0-9]+$/i.test(t) ? t : `${t}.md`);
@@ -169,7 +170,7 @@ function resolveInside(root, relative) {
   return full;
 }
 function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root,"lesson-quality.json"),"utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(root,"lesson-quality-gate.json"),"utf8"));
   if (manifest.version !== 1 || !Array.isArray(manifest.scopes) || !manifest.scopes.length) throw Error("Invalid lesson-quality manifest");
   const results = [], errors = [], seenRoots = new Set();
   for (const scope of manifest.scopes) {

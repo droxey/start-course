@@ -1,2 +1,1 @@
-- [Example syllabus](/examples/transfotech/README.md)
-- [Normalize incoming support tickets](/examples/transfotech/lessons/ticket-intake.md)
+- [Prioritize a support queue](lessons/support-triage.md)

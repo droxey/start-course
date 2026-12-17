@@ -14,4 +14,4 @@ Preview without writing files:
 npx reveal-md lessons/<topic_name>.md
 ```
 
-Do not copy leftover HTML from another course. `reveal-md.json` uses the default Reveal theme — no Make School CSS.
+Do not copy leftover HTML from another course. `reveal-md.json` uses the default Reveal theme, with no CSS from another course.

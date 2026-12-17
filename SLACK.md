@@ -20,7 +20,7 @@ Before day 1: create the channel if needed, then **invite students** to `#acs-xx
 
 - `#acs-*` and `#general` — student-facing
 - `#faculty-acs` — faculty only (administrators watch — extra care)
-- Assume other Slack users are students unless known otherwise (e.g. Mitchell Hudson is faculty)
+- Assume other Slack users are students unless known otherwise (for example, a faculty member you already know)
 
 ## Send Guardrails
 
