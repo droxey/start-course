@@ -38,3 +38,5 @@ Thumbs.db
 
 node_modules/
 package-lock.json
+# Local PII denylist (company and person names). Never commit it.
+.pii-denylist
