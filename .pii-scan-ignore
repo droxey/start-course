@@ -1,0 +1,11 @@
+# Vendored third-party files. Their license headers name their authors,
+# and those notices must stay. Secrets are still checked in these paths.
+slides/lib/**
+slides/plugin/**
+slides/css/**
+slides/js/**
+examples/guild-demo/vendor/**
+**/*.min.js
+**/*.min.css
+# MIT license notices must keep their copyright holders.
+LICENSE

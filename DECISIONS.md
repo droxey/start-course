@@ -82,7 +82,7 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 
 ### Calendar
 
-- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite 371368+droxey@users.noreply.github.com; title `CS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
+- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite `INSTRUCTOR_EMAIL`; title `CS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
 - **Reason:** Dani interview + prior standing calendar rules.
 - **Canon:** CALENDAR.md; cs-google-calendar-class-series.
 

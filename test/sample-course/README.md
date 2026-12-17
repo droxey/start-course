@@ -10,7 +10,7 @@
 >
 > Lesson bodies here are a historical filled proof. They do **not** match today's lesson bars. For a new course, copy [`templates/LESSON_TEMPLATE.md`](../../templates/LESSON_TEMPLATE.md) — do not author from these modules.
 >
-> **This is not a live CS offering.** Do not enroll, advertise, or treat CS 9999 as a real university / your-org class. The blank starter stays at the **repo root**. Serve *this* folder to preview the filled site.
+> **This is not a live CS offering.** Do not enroll, advertise, or treat CS 9999 as a real university class. The blank starter stays at the **repo root**. Serve *this* folder to preview the filled site.
 >
 > **Reading spine:** [Go 101](https://go101.org/article/101.html) and [Go Optimizations 101](https://go101.org/optimizations/101.html) on go101.org (Tapir Liu). We link the public site. We do **not** ship book PDFs in this repo.
 
@@ -19,7 +19,7 @@
 > <details>
 > <summary>Instructor setup (not student-facing)</summary>
 >
-> - Instructor: Dani Roxberry (`371368+droxey@users.noreply.github.com`)
+> - Instructor: Dani Roxberry (`instructor@example.com`)
 > - Org / repo convention: `droxey` / `sample-course`
 > - Preview: `npx docsify-cli serve test/sample-course` from the Syllabus-Template root, or `npm install && npm run serve` inside this folder.
 > - Assign go101.org chapters. Do not paste book text into lessons.

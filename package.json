@@ -6,9 +6,11 @@
     "start": "docsify serve .",
     "serve": "docsify serve .",
     "check-links": "node scripts/check-links.js",
-    "test": "node --test scripts/check-links.test.js scripts/lesson-bars.test.js scripts/validate-lessons.test.js scripts/validate-curriculum.test.js examples/workplace/assignments/triage/grader.test.js && node scripts/validate-lessons.js --if-configured",
+    "test": "node --test scripts/check-links.test.js scripts/pii-scan.test.js scripts/lesson-bars.test.js scripts/validate-lessons.test.js scripts/validate-curriculum.test.js examples/workplace/assignments/triage/grader.test.js && node scripts/validate-lessons.js --if-configured",
     "check-lessons": "node scripts/validate-lessons.js",
-    "check-curriculum": "node scripts/validate-curriculum.js"
+    "check-curriculum": "node scripts/validate-curriculum.js",
+    "check-pii": "node scripts/pii-scan.js --all",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "docsify-cli": "^4.4.4"
