@@ -80,7 +80,7 @@ function run(root = ROOT) {
     }
 
     for (const raw of urls) {
-      const target = raw.trim().replace(/^<|>$/g, "").replace(/^['"]|['"]$/g, "");
+      const target = raw.trim().replace(/\s+(["'])[^"']*\1$/, "").replace(/^<|>$/g, "").replace(/^['"]|['"]$/g, "");
       if (
         isIgnored(target) ||
         target.includes("COURSE_") ||
@@ -96,7 +96,7 @@ function run(root = ROOT) {
       }
       const local = stripHashAndQuery(target);
       if (!local) continue;
-      const resolved = path.resolve(dir, safeDecode(local));
+      const resolved = local.startsWith("/") ? path.join(root, safeDecode(local)) : path.resolve(dir, safeDecode(local));
       if (!fs.existsSync(resolved)) {
         missing.push({ file: rel, target });
       }

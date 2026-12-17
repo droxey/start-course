@@ -13,7 +13,7 @@ _This syllabus is a living document. Hold down `SHIFT` and press Refresh to get 
 >
 > Fill `COURSE_DESCRIPTION` and `COURSE_WHY` with student-facing copy. Do not leave setup sentences in the body.
 >
-> Copy `templates/LESSON_TEMPLATE.md` → `lessons/<topic_name>.md`, then link that file here and in `_sidebar.md`. Do not link a file that is not on disk yet.
+> Copy `templates/LESSON_TEMPLATE.md` → `lessons/<topic_name>.md`, then link that file here and in `_sidebar.md`. Do not link a file that is not on disk yet. Register it in the root scope's `lessons` array in `lesson-quality-gate.json` with its `path` and topic-specific HTTPS `officialSources`, and link each source under Additional Resources; `npm test` fails with `published lesson not registered` otherwise.
 >
 > Pick one delivery format, credit line, and schedule table. Delete unused rows. Do not leave instructor direction in the student-facing body.
 >
