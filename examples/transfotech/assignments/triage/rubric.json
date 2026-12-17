@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "criteria": [
+    { "id": "open-only", "objectives": ["O1"], "points": 30, "feedback": "Filter status before returning IDs; include every open ticket and no closed tickets." },
+    { "id": "priority-order", "objectives": ["O2"], "points": 30, "feedback": "Sort by ascending numeric priority; preserve input arrival order when priorities match." },
+    { "id": "empty-queue", "objectives": ["O3"], "points": 20, "feedback": "Return an empty array for an empty or closed-only input, not undefined or null." },
+    { "id": "no-mutation", "objectives": ["O3"], "points": 20, "feedback": "Sort a new filtered array and do not modify the original objects or array." }
+  ]
+}

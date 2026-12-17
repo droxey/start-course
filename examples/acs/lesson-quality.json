@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "profile": "acs",
+  "lessons": {
+    "lessons/http-status.md": {
+      "officialUrls": ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"]
+    }
+  }
+}

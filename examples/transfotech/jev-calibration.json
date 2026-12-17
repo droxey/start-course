@@ -1,0 +1,10 @@
+{
+  "status": "proposed-human-labels-not-jev-results",
+  "cases": [
+    {"criterion":"observable-objective","input":"Return only open ticket IDs in ascending priority, keeping ties in arrival order.","expected":"pass","reason":"Observable function output and constraint."},
+    {"criterion":"observable-objective","input":"Understand sorting.","expected":"fail","reason":"No observable action or outcome."},
+    {"criterion":"assessment-alignment","input":"Objective: preserve input data. Assessment: checks only output length.","expected":"fail","reason":"The probe never checks input mutation."},
+    {"criterion":"workload-feasibility","input":"110-minute agenda with no rehearsal or learner timing evidence.","expected":"needs_evidence","reason":"Declared time is not measured feasibility."},
+    {"criterion":"differentiation","input":"All routes implement the same function; the novice route has a starter and recovery hints, the advanced route offers an optional extension.","expected":"pass","reason":"Shared outcome and differentiated scaffolding."}
+  ]
+}
