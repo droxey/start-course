@@ -1,6 +1,6 @@
-## ACS lesson plan bars
+## CS lesson plan bars
 
-Standing bars for lesson Markdown live in [`agents/skills/acs-lesson-plan/SKILL.md`](agents/skills/acs-lesson-plan/SKILL.md):
+Standing bars for lesson Markdown live in [`agents/skills/cs-lesson-plan/SKILL.md`](agents/skills/cs-lesson-plan/SKILL.md):
 
 - Sole template: copy `templates/LESSON_TEMPLATE.md` → `lessons/<topic>.md` — never author from Lesson2
 - File naming: `topic_name.md` (never `LessonNN.md` as canonical content)

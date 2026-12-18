@@ -1,6 +1,6 @@
-<p align="center"><img src="images/sample-badge.svg" height="200" alt="ACS 9999 Sample Course badge"></p>
+<p align="center"><img src="images/sample-badge.svg" height="200" alt="CS 9999 Sample Course badge"></p>
 
-# ACS 9999: Sample Course
+# CS 9999: Sample Course
 
 <span class="refresh-instructions">This syllabus is a living document. Hold down `SHIFT` and press Refresh to get the latest version.</span>
 
@@ -10,7 +10,7 @@
 >
 > Lesson bodies here are a historical filled proof. They do **not** match today's lesson bars. For a new course, copy [`templates/LESSON_TEMPLATE.md`](../../templates/LESSON_TEMPLATE.md) — do not author from these modules.
 >
-> **This is not a live ACS offering.** Do not enroll, advertise, or treat ACS 9999 as a real university class. The blank starter stays at the **repo root**. Serve *this* folder to preview the filled site.
+> **This is not a live CS offering.** Do not enroll, advertise, or treat CS 9999 as a real university class. The blank starter stays at the **repo root**. Serve *this* folder to preview the filled site.
 >
 > **Reading spine:** [Go 101](https://go101.org/article/101.html) and [Go Optimizations 101](https://go101.org/optimizations/101.html) on go101.org (Tapir Liu). We link the public site. We do **not** ship book PDFs in this repo.
 
@@ -45,7 +45,7 @@
 
 In this **SAMPLE** course we learn Go the way a builder actually uses it: toolchain first, then values and types, then concurrency, then the few optimizations that matter.
 
-The layout is ACS-3220's Docsify shell. The curriculum is a slim cut of [Go 101](https://go101.org/article/101.html) plus one week from [Go Optimizations 101](https://go101.org/optimizations/101.html). You read the official pages. Class time is I do → we do → you do, then a lab with a done state.
+The layout is CS-3220's Docsify shell. The curriculum is a slim cut of [Go 101](https://go101.org/article/101.html) plus one week from [Go Optimizations 101](https://go101.org/optimizations/101.html). You read the official pages. Class time is I do → we do → you do, then a lab with a done state.
 
 ### Why you should know this
 
@@ -55,7 +55,7 @@ Go shows up in interviews and in production services. If you only memorize synta
 
 - A programming language you have already written in (any)
 - [The Go toolchain](https://go.dev/dl/) installed so `go version` prints a stable release
-- **SAMPLE prerequisite:** [ACS 1000: Intro to Building in Public](resources/SampleGlossary.md) — fictional; linked so the sample syllabus has a real local target
+- **SAMPLE prerequisite:** [CS 1000: Intro to Building in Public](resources/SampleGlossary.md) — fictional; linked so the sample syllabus has a real local target
 
 ## Course Specifics
 
@@ -135,7 +135,7 @@ Your Gradescope login is your school email. Set or reset your password at [https
 - Participate in class and follow the attendance policy
 - Make up classwork from every absence
 
-None of these gates enroll you in a real ACS section. They exist so the filled template shows a complete evaluation block.
+None of these gates enroll you in a real CS section. They exist so the filled template shows a complete evaluation block.
 
 ## Class Recordings
 

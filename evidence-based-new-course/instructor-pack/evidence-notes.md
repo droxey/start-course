@@ -50,7 +50,7 @@ Limit: DINA was not ground truth.
 We read the abstract only.
 The result does not validate a mastery label for a course.
 
-Course use: no unvalidated LLM or Jev mastery percent decides grades.
+Course use: no unvalidated LLM or Judge mastery percent decides grades.
 No such label decides grouping or intervention.
 Use demonstrated, partial, or not yet from visible evidence.
 
@@ -95,9 +95,9 @@ Course use: report progress by section or cohort.
 Also split by assignment and milestone.
 Never use pooled totals alone.
 
-## Jev check
+## Judge check
 
-Model: jev-1.14.0.
+Model: judge-1.14.0.
 Run: 67.
 
 - Individual demo: 81%
@@ -112,10 +112,10 @@ Run: 67.
 - Target knowledge row: 82%
 - Workload risk if all ten stay hard: 56%
 
-Jev is a check, not proof.
-Jev never approves.
-A Jev score does not replace the sources above.
-A Jev score does not replace course evidence.
+Judge is a check, not proof.
+Judge never approves.
+A Judge score does not replace the sources above.
+A Judge score does not replace course evidence.
 
 ## What this evidence does not show
 

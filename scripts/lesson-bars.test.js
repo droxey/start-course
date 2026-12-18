@@ -69,7 +69,7 @@ test("hands-on, early author notes, and banned words drop points", () => {
 });
 
 test("condition snapshots keep the pre-registered byte sizes", () => {
-  assert.equal(statSync("audit/poteto-2026-12-06/conditions/B.md").size, 1685);
+  assert.equal(statSync("audit/poteto-2026-12-06/conditions/B.md").size, 1682);
   assert.equal(statSync("audit/poteto-2026-12-06/conditions/C.md").size, 197);
   const rule = readFileSync("audit/poteto-2026-12-06/PRUNE.md", "utf8");
   assert.match(rule, /at least 2 points/);

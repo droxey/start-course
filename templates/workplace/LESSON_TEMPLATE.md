@@ -1,4 +1,4 @@
-<!-- Transfotech overlay: copy over templates/LESSON_TEMPLATE.md in a Transfotech course clone. Use the canonical timed headings so the validator can reconcile the agenda. -->
+<!-- Workplace overlay: copy over templates/LESSON_TEMPLATE.md in a Workplace course clone. Use the canonical timed headings so the validator can reconcile the agenda. -->
 # LESSON_TITLE
 
 **GOAL:** Describe the artifact you will ship and why it matters.

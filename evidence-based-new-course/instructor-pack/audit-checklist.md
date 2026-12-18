@@ -14,14 +14,14 @@ Use the optional [opt out log](opt-out-log.md) only if you want a fuller record.
 ## Hard rules
 
 - [ ] The course is new. No live course changed for this template.
-- [ ] Students get plain rules and reasons. Citations, limits, Jev scores, and audit steps stay in this pack.
+- [ ] Students get plain rules and reasons. Citations, limits, Judge scores, and audit steps stay in this pack.
 - [ ] Every graded project has an individual demo as a separate graded row.
 - [ ] The demo takes 5 to 7 minutes, live by default, with another format when needed.
 - [ ] The demo has one small current change and one short delayed question. A team product does not replace it.
 - [ ] Activity proxies never count alone as learning. That covers commits, chat, attendance, AI output, followers, hours, and volume.
 - [ ] Any process floor is a stated minimum, such as five commits per person in the samples. More activity earns no more learning credit.
-- [ ] No unvalidated LLM or Jev mastery label decides a grade, grouping, or intervention.
-- [ ] Rows use demonstrated, partial, or not yet, from visible evidence. Jev is a check. Jev is not proof, and Jev never approves.
+- [ ] No unvalidated LLM or Judge mastery label decides a grade, grouping, or intervention.
+- [ ] Rows use demonstrated, partial, or not yet, from visible evidence. Judge is a check. Judge is not proof, and Judge never approves.
 - [ ] Each assignment states allowed AI use, required disclosure, and unaided parts before work starts.
 - [ ] Default team building and repair may use disclosed AI, with one short AI log per milestone. Exit evidence, demos, delayed items, and retries stay unaided. Any tighter rule is stated first.
 - [ ] Progress reports split by section or cohort, assignment, and milestone. Pooled totals never stand alone. Small groups do not expose one student.
@@ -51,6 +51,6 @@ Skip this section if the course runs no pilot.
 ## Final check
 
 - [ ] Internal links resolve. Placeholders are filled in the course copy.
-- [ ] Student text has no citations or Jev scores.
+- [ ] Student text has no citations or Judge scores.
 - [ ] One instructor can score the work in the set time, with one tracker and this page.
 - [ ] Failed lines have an owner and a fix date.

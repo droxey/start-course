@@ -6,8 +6,8 @@ const { spawnSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const PROFILES = Object.freeze({
-  acs: { timings: null },
-  transfotech: {
+  cs: { timings: null },
+  workplace: {
     timings: ["Ticket", "Warm-up", "Concepts", "Live demonstration", "Break", "Guided practice", "Independent assignment", "Verification and handoff"],
     instruction: 110, break: 10,
   },
@@ -98,7 +98,7 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
   const add = (id, pass, evidence, fix) => checks.push({ id, pass: Boolean(pass), evidence, fix });
   const h1s = lines.filter(l => heading(l)?.level === 1);
   const title = heading(h1s[0] || "")?.title || "";
-  add("h1", h1s.length === 1 && !/ACS-\d|LESSON_TITLE/.test(title), title, "Use one real topic title.");
+  add("h1", h1s.length === 1 && !/CS-\d|LESSON_TITLE/.test(title), title, "Use one real topic title.");
   const goal = lines.find(l => /\bGOAL:\*{0,2}\s*\S/.test(l));
   add("goal", goal, goal || null, "State what a learner will do.");
   const agendaLine = lines.findIndex(l => heading(l)?.level === 2 && /\bAgenda\b/.test(heading(l).title));
@@ -107,7 +107,7 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
   const paired = ask >= 0 && /^\s*<details>\s*<summary>Answer<\/summary>\s*[^<\s][\s\S]*?<\/details>/.test(lines.slice(ask + 1).join("\n"));
   add("ask", paired, ask + 1, "Pair an audience question with a nonempty answer in details.");
   const activity = lines.find(l => heading(l)?.level === 2 && /\bActivity 1\b/.test(heading(l).title));
-  add("activity", activity && (profile !== "acs" || !/Hands-on|Lab I\b/.test(text)), activity || null, "Use the Activity 1 heading and the profile's naming convention.");
+  add("activity", activity && (profile !== "cs" || !/Hands-on|Lab I\b/.test(text)), activity || null, "Use the Activity 1 heading and the profile's naming convention.");
   const resources = section(lines, "Additional Resources");
   add("resources", resources?.body, resources?.line || null, "Add topic resources.");
   const author = lines.findIndex(l => l === "## For Curriculum Authors");
@@ -115,9 +115,9 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
   const after = lines.slice(author + 1).join("\n");
   const open = before.lastIndexOf("<details>");
   add("authors", Boolean(resources) && author + 1 > resources.line && open > before.lastIndexOf("</details>") && open > text.indexOf("## Additional Resources") && /<\/details>\s*$/.test(after), author + 1, "Keep author notes in the final details block after resources.");
-  if (profile === "acs") {
-    const banned = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "acs-lesson"].filter(w => text.includes(w));
-    add("acs-language", banned.length === 0, banned, "Apply the existing ACS terminology policy.");
+  if (profile === "cs") {
+    const banned = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "cs-lesson"].filter(w => text.includes(w));
+    add("cs-language", banned.length === 0, banned, "Apply the existing CS terminology policy.");
   }
   const placeholders = String(lesson).match(/\b(?:LESSON_TITLE|CONCEPT_\d+|TODO|TBD|RECORDINGS_URL|COURSE_[A-Z_]+)\b/g) || [];
   add("placeholders", placeholders.length === 0, placeholders, "Replace authoring tokens; recording may be explicitly planned.");
@@ -125,7 +125,7 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
   const approved = spec.officialSources;
   const found = targets(resources?.body || "", lesson);
   add("official", Array.isArray(approved) && approved.length > 0 && approved.every(url => isHttps(url) && found.includes(url)), found, "Declare topic-specific authoritative HTTPS URLs and link them under Additional Resources.");
-  if (profile === "transfotech") {
+  if (profile === "workplace") {
     const agenda = agendaLine < 0 ? "" : section(lines, heading(lines[agendaLine]).title)?.body || "";
     const rows = agenda.split("\n").filter(l => /^\|/.test(l)).map(l => l.split("|").slice(1,-1).map(x => x.trim()));
     const data = rows.slice(2);
@@ -178,7 +178,7 @@ function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
     if (seenRoots.has(fs.realpathSync(dir))) throw Error(`Duplicate scope: ${scope.root}`);
     seenRoots.add(fs.realpathSync(dir));
     if (!Object.hasOwn(PROFILES,scope.profile) || !Array.isArray(scope.lessons) || !Array.isArray(scope.legacy)) throw Error(`Invalid scope: ${scope.root}`);
-    if (scope.profile !== "acs" && scope.legacy.length) throw Error("Legacy exceptions are ACS-only");
+    if (scope.profile !== "cs" && scope.legacy.length) throw Error("Legacy exceptions are CS-only");
     const sidebar = fs.readFileSync(resolveInside(dir,"_sidebar.md"),"utf8");
     const syllabus = fs.readFileSync(resolveInside(dir,"README.md"),"utf8");
     const prefix = path.relative(root,dir).split(path.sep).join("/");
@@ -196,7 +196,7 @@ function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
     for (const spec of scope.lessons) {
       const lesson = fs.readFileSync(resolveInside(dir,spec.path),"utf8");
       let rubric, graderTest;
-      if (scope.profile === "transfotech") {
+      if (scope.profile === "workplace") {
         const gradeFile = resolveInside(dir,spec.grader);
         if (!fs.statSync(gradeFile).isFile()) throw Error(`Grader is not a file: ${spec.grader}`);
         rubric = JSON.parse(fs.readFileSync(resolveInside(dir,spec.rubric),"utf8"));
@@ -207,7 +207,7 @@ function run(root = ROOT, { delivered = false, verifyGraders = false } = {}) {
       const scheduled = lessonTargets(syllabus,prefix).includes(spec.path);
       result.checks.push({ id: "syllabus", pass: scheduled, evidence: spec.path, fix: "Link the lesson from the syllabus." });
       result.pass = result.pass && scheduled;
-      if (scope.profile === "transfotech") {
+      if (scope.profile === "workplace") {
         const gradingLinks = targets(section(visibleLines(lesson),"Grading and feedback")?.body || "", lesson).map(t => /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(t) ? t : t.startsWith("/") || t.startsWith("#/") ? scopePath(t,prefix) : path.posix.normalize(path.posix.join(path.posix.dirname(spec.path),scopePath(t))));
         const expectedLinks = [spec.grader,spec.rubric];
         const linksOK = expectedLinks.every(p => gradingLinks.includes(p));

@@ -3,13 +3,13 @@
   "scopes": [
     {
       "root": ".",
-      "profile": "acs",
+      "profile": "cs",
       "lessons": [],
       "legacy": []
     },
     {
-      "root": "examples/transfotech-intake",
-      "profile": "transfotech",
+      "root": "examples/workplace-intake",
+      "profile": "workplace",
       "legacy": [],
       "lessons": [
         {

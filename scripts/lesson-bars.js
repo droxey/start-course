@@ -1,6 +1,6 @@
 "use strict";
 
-const BANNED = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "acs-lesson"];
+const BANNED = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "cs-lesson"];
 const OFFICIAL =
   "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html";
 
@@ -20,7 +20,7 @@ function scoreLesson({ lesson, sidebar }) {
     Boolean(h1) &&
       h1.trim() !== "#" &&
       !h1.includes("LESSON_TITLE") &&
-      !/ACS-\d/.test(h1),
+      !/CS-\d/.test(h1),
   );
   add(
     "goal",

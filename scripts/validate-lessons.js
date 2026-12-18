@@ -1,9 +1,9 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const PROFILES = Object.freeze({ acs: null, transfotech: { instruction: 110, break: 10 } });
+const PROFILES = Object.freeze({ cs: null, workplace: { instruction: 110, break: 10 } });
 const PLACEHOLDER = /\b(?:LESSON_TITLE|CONCEPT_\d+|COURSE_[A-Z0-9_]+|REPO_NAME|GITHUB_ORG|INSTRUCTOR_EMAIL|GRADESCOPE_URL|RECORDINGS_URL|PREREQUISITE_\d+(?:_URL)?|TUTORIAL_URL|DATE_[A-Z0-9_]+|HOLIDAY_NAME|TUTORIAL_NAME|CHALLENGE_NAME)\b/;
-const BANNED = /ADHD|jobsim|job simulator|acs-lesson/i;
+const BANNED = /ADHD|jobsim|job simulator|cs-lesson/i;
 const LINK = /(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)/g;
 const targets = text => [...text.matchAll(LINK)].map(m => m[1]);
 const lessonPath = p => typeof p === "string" && /^lessons\/[A-Za-z0-9][A-Za-z0-9_-]*\.md$/.test(p) && p !== "lessons/README.md";
@@ -75,11 +75,11 @@ function validateLesson({ lesson, sidebar, lessonFile, profile, config, rubric }
     return open?.t === "<details>" && summary?.parent === open.i && summary.t === "<summary>Answer</summary>";
   });
   add("markdown", errors.length === 0, errors.join("; ") || "Balanced canonical Markdown blocks");
-  add("h1", h1.length === 1 && !/ACS-\d|LESSON_TITLE/.test(h1[0].title), "Exactly one topic H1");
+  add("h1", h1.length === 1 && !/CS-\d|LESSON_TITLE/.test(h1[0].title), "Exactly one topic H1");
   add("goal", visible.some(l => /^(?:[^\w*]{0,8})?(?:\*\*GOAL:\*\*|GOAL:)\s+[^*\s]/.test(l.t)), "Visible GOAL statement");
   add("agenda", agendas.length === 1 && body(agendas[0]).length > 0, "Visible agenda");
   add("ask", ask, "Audience question followed by its answer details");
-  add("activity", hs.some(h => /\bActivity 1\b/.test(h.title)) && !/Hands-on|Lab I\b/.test(visible.map(l => l.t).join("\n")), "Activity 1 heading and ACS naming");
+  add("activity", hs.some(h => /\bActivity 1\b/.test(h.title)) && !/Hands-on|Lab I\b/.test(visible.map(l => l.t).join("\n")), "Activity 1 heading and CS naming");
   add("resources", resources.length === 1, "Exact Additional Resources heading");
   add("authors", authors.length === 1 && author.depth === 1 && resources.length === 1 && author.i > resources[0].i && lines[author.parent + 1]?.t === "<summary>For Curriculum Authors</summary>" && !!end && !lines.slice(end.i + 1).some(l => l.t), "Final author-only details block after resources");
   add("banned", !BANNED.test(lesson), "No prohibited lesson terms");
@@ -87,14 +87,14 @@ function validateLesson({ lesson, sidebar, lessonFile, profile, config, rubric }
   add("sidebar", targets(scan(sidebar).lines.filter(l => l.depth === 0 && !l.t.startsWith("!")).map(l => l.t).join("\n")).some(t => t.replace(/^\.\//, "") === lessonFile), lessonFile);
   const refs = resources.length === 1 ? targets(section(resources[0]).filter(l => l.depth === 0 && (!author || l.i < author.parent)).map(l => l.t).join("\n")) : [];
   add("official", Array.isArray(config.officialUrls) && config.officialUrls.length > 0 && config.officialUrls.every(u => typeof u === "string" && /^https:\/\/[^/\s]+/.test(u) && refs.includes(u)), "Declared topic-specific HTTPS references in resources; relevance is a human review");
-  if (profile === "transfotech") {
+  if (profile === "workplace") {
     const agendaLines = body(agendas[0]);
     const blocks = hs.filter(h => h.level === 2 && /^\d+m /.test(h.title));
     const items = agendaLines.map(l => l.t.match(/^- \[(\d+)m ([^\]]+)\]\(#([a-z0-9-]+)\)$/));
     const times = items.filter(Boolean).map(m => ({ minutes: Number(m[1]), label: m[2], anchor: m[3], title: `${m[1]}m ${m[2]}` }));
     const breaks = times.filter(t => t.label === "Break");
     const instruction = times.filter(t => t.label !== "Break").reduce((a, t) => a + t.minutes, 0);
-    add("timing", items.length > 0 && items.every(Boolean) && times.every(t => Number.isSafeInteger(t.minutes) && t.minutes > 0) && instruction === PROFILES.transfotech.instruction && breaks.length === 1 && breaks[0].minutes === PROFILES.transfotech.break && blocks.length === times.length && new Set(times.map(t => t.anchor)).size === times.length && times.every((t, i) => t.title === blocks[i].title && t.anchor === slug(blocks[i].title)), `${instruction} instructional minutes; ${breaks.map(t => t.minutes).join(",") || 0} break minutes; agenda must match timed headings`);
+    add("timing", items.length > 0 && items.every(Boolean) && times.every(t => Number.isSafeInteger(t.minutes) && t.minutes > 0) && instruction === PROFILES.workplace.instruction && breaks.length === 1 && breaks[0].minutes === PROFILES.workplace.break && blocks.length === times.length && new Set(times.map(t => t.anchor)).size === times.length && times.every((t, i) => t.title === blocks[i].title && t.anchor === slug(blocks[i].title)), `${instruction} instructional minutes; ${breaks.map(t => t.minutes).join(",") || 0} break minutes; agenda must match timed headings`);
     const objectives = named("Objectives", 2);
     const objectiveLines = body(objectives[0]);
     const ids = objectiveLines.map(l => l.t.match(/^- (O[1-9]\d*):\s+\S.*$/)?.[1]);
@@ -163,7 +163,7 @@ function validateRoot(root, { ifConfigured = false } = {}) {
         const config = cfg.lessons[p];
         if (!config || typeof config !== "object" || Array.isArray(config)) throw new Error("Missing lesson configuration");
         let rubric;
-        if (cfg.profile === "transfotech") {
+        if (cfg.profile === "workplace") {
           rubric = JSON.parse(read(config.rubric));
           if (!read(config.grader).trim()) throw new Error("Empty grader");
         }

@@ -28,7 +28,7 @@ State it in the assignment before work starts.
 - Individual demo for every graded project.
 - Separate demo row, at 5 to 7 minutes.
 - No activity proxy alone as learning.
-- No unvalidated LLM or Jev mastery decision.
+- No unvalidated LLM or Judge mastery decision.
 - AI use, disclosure, and unaided parts on each assignment.
 - Progress by section or cohort, assignment, and milestone.
 - Correctness separate from named target knowledge.

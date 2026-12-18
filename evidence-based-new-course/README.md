@@ -34,7 +34,7 @@ A course may not opt out of a hard rule.
 3. Keep the demo at 5 to 7 minutes. Demos are live by default. Use a recorded, written, or other format when access or schedule needs it. Ask for one small current change. Ask one short delayed question when the delayed default applies.
 4. Never treat commits, chat, attendance, or AI output alone as learning.
 5. A course may set and grade a minimum process floor. The sample uses 5 commits per person. More commits do not mean more learning.
-6. Never let an unvalidated LLM or Jev percentage or label decide a grade. The same ban covers grouping and intervention.
+6. Never let an unvalidated LLM or Judge percentage or label decide a grade. The same ban covers grouping and intervention.
 7. Validate an automated scorer and repeat its runs before you trust it. Report learning as demonstrated, partial, or not yet.
 8. State the AI boundary on every assignment. Name allowed AI use, required disclosure, and unaided work.
 9. Report instructor progress by section or cohort, assignment, and milestone. Never report pooled totals alone.
@@ -101,7 +101,7 @@ Do not reuse the exact missed task.
 
 - [Examples](examples/README.md). Filled examples for a new course.
 - [Example course outline](examples/example-course-outline.md). A 4 week map and a 24 week map for agentic coding and AI software engineering.
-- [ACS easy, stack undo](examples/acs-stack-undo.md). [ACS medium, LRU cache](examples/acs-example.md). [ACS hard, graph search](examples/acs-graph-search.md). Same project shape, three levels.
+- [CS easy, stack undo](examples/cs-stack-undo.md). [CS medium, LRU cache](examples/cs-example.md). [CS hard, graph search](examples/cs-graph-search.md). Same project shape, three levels.
 
 ### Rubrics
 

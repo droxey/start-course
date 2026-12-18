@@ -43,7 +43,7 @@ You ship one small agent product. Start the brief in week 1. Do not save it for 
 
 ## 24-week map. AI software engineering
 
-Same agent core, more room to breathe. The ACS spine runs through it: data structures, testing and architecture, and DevOps with containers. You ship three graded projects and a capstone.
+Same agent core, more room to breathe. The CS spine runs through it: data structures, testing and architecture, and DevOps with containers. You ship three graded projects and a capstone.
 
 | Week | Lab | Done bar | Checkpoint |
 | --- | --- | --- | --- |

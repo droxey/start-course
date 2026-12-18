@@ -1,8 +1,8 @@
 # Course updates
 
-SAMPLE updates log for ACS 9999. Do not put this content in lesson bodies.
+SAMPLE updates log for CS 9999. Do not put this content in lesson bodies.
 
-This file is filled so the sample shows the `updates.md` convention. It is not a live Tech Trends scan for a running ACS section.
+This file is filled so the sample shows the `updates.md` convention. It is not a live Tech Trends scan for a running CS section.
 
 ## Tech Trends
 
@@ -10,7 +10,7 @@ _Last scanned: 2026-09-09 (SAMPLE, Go 101 / Optimizations 101 reading spine)_
 
 | Source | What changed | Why it matters to this course | Link |
 | ------ | ------------ | ----------------------------- | ---- |
-| GitHub | Syllabus-Template ships placeholder tokens and an ACS-3220-shaped Docsify shell | This folder is the filled proof | https://github.com/droxey/Syllabus-Template |
+| GitHub | Syllabus-Template ships placeholder tokens and a CS-3220-shaped Docsify shell | This folder is the filled proof | https://github.com/droxey/Syllabus-Template |
 | go101.org | Go 101 and Optimizations 101 are listed as Go 1.25 ready | SAMPLE modules assign those pages, not vendored PDFs | https://go101.org/article/101.html |
 | Hacker News | Docsify remains a common static docs shell | Preview guide documents `docsify serve` from this subfolder | https://docsify.js.org/#/ |
 | X | @zigo_101 is the author's update channel for the books | Point students there instead of copying chapters | https://go101.org/article/101.html |

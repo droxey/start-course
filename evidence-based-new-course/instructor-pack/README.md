@@ -5,7 +5,7 @@ Use it when you set up a new course.
 Leave live courses alone.
 
 Students get plain rules and reasons.
-Citations, limits, Jev scores, and audit steps stay here.
+Citations, limits, Judge scores, and audit steps stay here.
 
 ## Daily use
 
@@ -57,10 +57,10 @@ Evidence notes and the pilot sheet stay optional.
 
 Use demonstrated, partial, or not yet.
 Base each status on visible evidence.
-No unvalidated LLM or Jev label decides a grade.
+No unvalidated LLM or Judge label decides a grade.
 No such label decides grouping or intervention.
-Jev is a check. Jev is not proof.
-Jev never approves a course or a student result.
+Judge is a check. Judge is not proof.
+Judge never approves a course or a student result.
 
 Make no causal claim without a fair comparison.
 

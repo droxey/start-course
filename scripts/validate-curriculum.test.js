@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { validateCurriculum } = require("./validate-curriculum");
-const sample = require("../examples/transfotech/curriculum-plan.json");
+const sample = require("../examples/workplace/curriculum-plan.json");
 const fresh = () => structuredClone(sample);
 test("illustrative 24-week plan has complete coverage and a practice budget", () => {
   const r = validateCurriculum(sample);
@@ -22,7 +22,7 @@ test("job-specific proposed requirements produce warnings, not hard failures", (
   p.weeks[0].practice.labMinutes = 0; p.advisory.practiceHours = [300, 400];
   const r = validateCurriculum(p); assert.equal(r.pass, true); assert.equal(r.warnings.length, 3);
 });
-test("a different course need not adopt Transfotech policies", () => {
+test("a different course need not adopt Workplace policies", () => {
   const plan = {version:1,weekCount:1,phases:[{id:"intro",start:1,end:1,project:{id:"p",deliverable:"CLI",rubric:["Runs"],reuses:[]}}],weeks:[{week:1,phase:"intro",lab:"Build CLI",done:"Print expected output",practice:{labMinutes:60,projectMinutes:30},tags:[]}]};
   const r = validateCurriculum(plan); assert.equal(r.pass, true); assert.deepEqual(r.warnings, []);
 });

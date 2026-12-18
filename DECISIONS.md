@@ -1,6 +1,6 @@
 # Course Ops Decisions
 
-Instructor/agent decision log for ACS course ops. Not a published syllabus page. Do not link from `_sidebar.md`.
+Instructor/agent decision log for CS course ops. Not a published syllabus page. Do not link from `_sidebar.md`.
 
 **Agents:** after any planning interview or standing lock, first update the relevant canonical document or skill, then append a dated entry here with **Decision**, **Reason**, and **Canon**. Do not leave locks only in chat. Related: [TERM.md](TERM.md) · [CALENDAR.md](CALENDAR.md) · [SLACK.md](SLACK.md).
 
@@ -20,9 +20,9 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 ## 2026-09-21 — Term plan + day-1 interview
 
-### Audit scope (Tech-at-DU nightly)
+### Audit scope (nightly)
 
-- **Decision:** Locked order 4210 → 3210 → 2951 → Make-Chat → Proud-Petes → 4996 → 3220 → 1100 → 4220. Drop `makescraper`. Include ACS-3220 for next-term prep. 4220 last.
+- **Decision:** Locked order 4210 → 3210 → 2951 → Make-Chat → Proud-Petes → 4996 → 3220 → 1100 → 4220. Drop `makescraper`. Include CS-3220 for next-term prep. 4220 last.
 - **Reason:** Dani teaching load + next-term 3220; makescraper out of scope; 4220 lower priority.
 - **Canon:** Nightly Audit Engineer target list (fleet); not learner-facing.
 
@@ -36,7 +36,7 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 - **Decision:** outcomes → week topics → README `## Schedule` (one pass for Dani review) → `Lessons/OUTLINE.md` → full lessons → sidebar.
 - **Reason:** Dani’s preferred plan sequence before day-1 launch.
-- **Canon:** TERM.md; acs-term-start.
+- **Canon:** TERM.md; cs-term-start.
 
 ### Keep intact / no prior-term redraft
 
@@ -76,15 +76,15 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 ### Slack
 
-- **Decision:** Channel pattern `#acs-xxxx` (4-digit code from repo prefix). Channels usually already created — invites only. Roster from Ellucian CSV. When Dani hands the list, add people (handoff = OK for invites). Confirm before Slack *sends*; no grades/scores; no private feedback in channels.
+- **Decision:** Channel pattern `#cs-xxxx` (4-digit code from repo prefix). Channels usually already created — invites only. Roster from Ellucian CSV. When Dani hands the list, add people (handoff = OK for invites). Confirm before Slack *sends*; no grades/scores; no private feedback in channels.
 - **Reason:** Dani interview + existing faculty guardrails.
-- **Canon:** SLACK.md; acs-slack.
+- **Canon:** SLACK.md; cs-slack.
 
 ### Calendar
 
-- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite `INSTRUCTOR_EMAIL`; title `ACS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
+- **Decision:** Once dates are set, draft full term series (Zoom bits + EXDATEs) and **ask approval before creating**. Rules: America/Los_Angeles; invite `INSTRUCTOR_EMAIL`; title `CS 4210` space form; Zoom only (bit.ly zoom + meet in description); EXDATE holidays; no Fri/weekend class meetings; teaching/work calendar.
 - **Reason:** Dani interview + prior standing calendar rules.
-- **Canon:** CALENDAR.md; acs-google-calendar-class-series.
+- **Canon:** CALENDAR.md; cs-google-calendar-class-series.
 
 ### Docsify
 
@@ -96,7 +96,7 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 - **Decision:** Wire TERM.md + skills + Sunday/weekday routines to read TERM.md and execute autonomous steps. Keep human gates: content review, calendar approval, CSV handoff, send confirm.
 - **Reason:** Dani chose docs+skill+routines without widening calendar autonomy.
-- **Canon:** TERM.md; acs-term-start; Daily ACS lesson plan refresh + Sunday ACS week kick routines.
+- **Canon:** TERM.md; cs-term-start; Daily CS lesson plan refresh + Sunday CS week kick routines.
 
 ### Capture everything
 
@@ -106,39 +106,39 @@ Instructor/agent decision log for ACS course ops. Not a published syllabus page.
 
 ### Skills shipped to template
 
-- **Decision:** Ship `acs-term-start`, `acs-google-calendar-class-series`, `acs-slack` under `agents/skills/` (PR #32). Prefer **guardrails** wording over “do not” headings.
+- **Decision:** Ship `cs-term-start`, `cs-google-calendar-class-series`, `cs-slack` under `agents/skills/` (PR #32). Prefer **guardrails** wording over “do not” headings.
 - **Reason:** Dani asked skills saved to Syllabus-Template; fleet wording.
 - **Canon:** agents/skills/*; AGENTS.md file map.
 
 ### Code snippet review gate
 
-- **Decision:** Before any ACS lesson plan or tutorial is ready-to-PR or used as teach-from, code snippets must be handed to Code Review to verify they run. Fail closed until pass or Dani waives.
+- **Decision:** Before any CS lesson plan or tutorial is ready-to-PR or used as teach-from, code snippets must be handed to Code Review to verify they run. Fail closed until pass or Dani waives.
 - **Reason:** Dani 2026-09-21 — snippets in tutorials and lesson plans must be checked for correctness.
 - **Canon:** TERM.md; agents/TEACHING-FLEET.md; Teacher → Code Review handoff.
 
 ### Teaching fleet docs in template
 
-- **Decision:** Document Writer AI-writing gate, Code Review snippet gate, and CodeRabbit cleanup routine in `agents/TEACHING-FLEET.md`. Sync live `acs-lesson-plan` bars into Syllabus-Template.
-- **Reason:** Dani asked to save Grok Bot teaching platform hooks into the syllabus template; lesson-plan bars were behind on remote.
-- **Canon:** agents/TEACHING-FLEET.md; agents/skills/acs-lesson-plan/SKILL.md.
+- **Decision:** Document Writer AI-writing gate, Code Review snippet gate, and review-bot cleanup routine in `agents/TEACHING-FLEET.md`. Sync live `cs-lesson-plan` bars into Syllabus-Template.
+- **Reason:** Dani asked to save teaching-bot platform hooks into the syllabus template; lesson-plan bars were behind on remote.
+- **Canon:** agents/TEACHING-FLEET.md; agents/skills/cs-lesson-plan/SKILL.md.
 
 ### Sole starter path lessons/Lesson1.md
 
 - **Decision:** Canonical lesson starter in Syllabus-Template is `lessons/Lesson1.md` (lowercase `lessons/` to match the repo). `templates/LESSON_TEMPLATE.md` is a pointer only.
 - **Reason:** AGENTS.md had been updated to `Lessons/Lesson1.md` but that path did not exist; only `templates/LESSON_TEMPLATE.md` was on disk. Avoid `Lessons/` vs `lessons/` case collision.
-- **Canon:** lessons/Lesson1.md; AGENTS.md; acs-lesson1-only-template; acs-lesson-plan.
+- **Canon:** lessons/Lesson1.md; AGENTS.md; cs-lesson1-only-template; cs-lesson-plan.
 
 ### Restore LESSON_TEMPLATE sole starter name
 
 - **Decision:** Canonical lesson starter filename is `templates/LESSON_TEMPLATE.md`. `lessons/Lesson1.md` is a pointer only. Template content keeps **baseline bar fixes** (Activity topic titles, DONE WHEN callouts, Title Case author headings, no beat, session wording).
 - **Reason:** Dani 2026-09-21 — wants it called LESSON_TEMPLATE; bar fixes are baseline for the starter, not Lesson1-specific.
-- **Canon:** templates/LESSON_TEMPLATE.md; AGENTS.md; acs-lesson1-only-template; acs-lesson-plan.
+- **Canon:** templates/LESSON_TEMPLATE.md; AGENTS.md; cs-lesson1-only-template; cs-lesson-plan.
 
-### TypeSafe ACS pilot order
+### Judge CS pilot order
 
-- **Decision:** Pilot TypeSafe on ACS workflows in this order: (5) executor-done on one ACS-4210 section patch, then (4) bar compliance smoke on Interfaces/Protocols-class lessons. TypeSafe densifies Choice/Score/Noul judgments between TERM gates only — does not replace Writer, human content review, calendar approve, Slack confirm-before-send, snippet Code Review, or DECISIONS.md.
-- **Reason:** Dani 2026-09-21 approved TypeSafe’s proposed pilot order.
-- **Canon:** agents/TEACHING-FLEET.md; TERM.md human gates; Teacher ↔ TypeSafe handoff.
+- **Decision:** Pilot Judge on CS workflows in this order: (5) executor-done on one CS-4210 section patch, then (4) bar compliance smoke on Interfaces/Protocols-class lessons. Judge densifies Choice/Score/Noul judgments between TERM gates only — does not replace Writer, human content review, calendar approve, Slack confirm-before-send, snippet Code Review, or DECISIONS.md.
+- **Reason:** Dani 2026-09-21 approved Judge’s proposed pilot order.
+- **Canon:** agents/TEACHING-FLEET.md; TERM.md human gates; Teacher ↔ Judge handoff.
 
 ## 2026-10-08 — Agent file name
 
