@@ -20,7 +20,7 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 
 ## 2026-09-21 — Term plan + day-1 interview
 
-### Audit scope (your-org nightly)
+### Audit scope (nightly)
 
 - **Decision:** Locked order 4210 → 3210 → 2951 → Make-Chat → Proud-Petes → 4996 → 3220 → 1100 → 4220. Drop `makescraper`. Include CS-3220 for next-term prep. 4220 last.
 - **Reason:** Dani teaching load + next-term 3220; makescraper out of scope; 4220 lower priority.
@@ -119,7 +119,7 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 ### Teaching fleet docs in template
 
 - **Decision:** Document Writer AI-writing gate, Code Review snippet gate, and review-bot cleanup routine in `agents/TEACHING-FLEET.md`. Sync live `cs-lesson-plan` bars into Syllabus-Template.
-- **Reason:** Dani asked to save teaching-bot teaching platform hooks into the syllabus template; lesson-plan bars were behind on remote.
+- **Reason:** Dani asked to save teaching-bot platform hooks into the syllabus template; lesson-plan bars were behind on remote.
 - **Canon:** agents/TEACHING-FLEET.md; agents/skills/cs-lesson-plan/SKILL.md.
 
 ### Sole starter path lessons/Lesson1.md

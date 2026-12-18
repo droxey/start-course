@@ -13,7 +13,7 @@ Byte sizes are the files under test, counted before any replicate.
 | Set | Bytes | What is on disk |
 | --- | ---: | --- |
 | A | 40427 | `AGENTS.md` (15560), `agents/TEACHING-FLEET.md` (2806), and five `agents/skills/*/SKILL.md` files (22061) |
-| B | 1685 | `audit/poteto-2026-12-06/conditions/B.md`, the lesson-bar section only. No skill files and no fleet file. |
+| B | 1682 | `audit/poteto-2026-12-06/conditions/B.md`, the lesson-bar section only. No skill files and no fleet file. |
 | C | 197 | `audit/poteto-2026-12-06/conditions/C.md`. No skill files and no fleet file. |
 
 A is larger than B. B is larger than C.

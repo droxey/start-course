@@ -87,6 +87,16 @@ test("flags denylisted names case-insensitively, on word boundaries", () => {
   assert.deepEqual(scanText("Globexian is a made-up word.", { denylist }), []);
 });
 
+test("an entry that starts with = matches its exact case only", () => {
+  const denylist = parseDenylist("=Pointer");
+  assert.deepEqual(kinds(scanText("Try Pointer today.", { denylist })), [
+    "denylist",
+  ]);
+  assert.deepEqual(scanText("a { cursor: pointer; }", { denylist }), []);
+  const [finding] = scanText("Pointer", { denylist });
+  assert.match(finding.masked, /\(7 chars\)$/);
+});
+
 test("parseDenylist accepts newlines and commas, drops comments", () => {
   assert.deepEqual(parseDenylist("A Co, B Co\n# skip\n C Co \n"), [
     "A Co",

@@ -1,6 +1,6 @@
 # Term Start And Course Plan
 
-Instructor/agent checklist for standing up an CS course and opening day 1. Not a published syllabus page. Do not link from `_sidebar.md`.
+Instructor/agent checklist for standing up a CS course and opening day 1. Not a published syllabus page. Do not link from `_sidebar.md`.
 
 **Agents:** read this file before any course-plan or day-1 work. Execute autonomous steps; stop and ask Dani for approval gates listed below.
 
