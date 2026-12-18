@@ -101,7 +101,7 @@ These protect Dani, her learners, and her reputation. Each one has a positive ta
 
 ### 2.7 Names and identity
 
-- Spell these exactly: `droxey`, `droxeybook`, `droxey-studio`, `goblinRaid`. Never capitalize or "correct" them.
+- Spell these exactly: `droxey`, `droxeybook`, `goblinRaid`. Never capitalize or "correct" them.
 - Dani uses she/her.
 - Public blog pages show `droxey` as the author, never her full name.
 - Social accounts post as the person, not a company. Smith's data: people follow people.
@@ -229,7 +229,7 @@ Job: carry one teaching beat per slide while Dani talks.
 - Under the title, use at most 3 short lines, one code block, or one visual. Split anything longer.
 - Put speaker notes in `<aside class="notes">`. Notes hold the spoken words, the expected pulse-check answer, and timing. Never put content learners must read in the notes.
 - Keep one recognizable look per course, and caption every figure (3.4).
-- Treat staged slide tooling (docs-tool, the Reveal.js lesson example) as unverified until Dani approves it.
+- Treat staged slide tooling (new slide renderers and example decks) as unverified until Dani approves it.
 
 Done when every slide has one idea, every code sample runs, and the notes add delivery, not new content.
 
@@ -376,7 +376,7 @@ Mark each item pass or fail. Any fail sends the draft back to the rule it cites.
 1. The first line or headline states the payoff, problem, or concrete observation (2.2).
 1. Every number, name, date, quote, command, and link traces to a source you opened or to Dani's words. No `[VERIFY]` marks remain unless Dani agreed to ship with them (2.6, 2.8).
 1. No student names, grades, private messages, secrets, diagnosis labels, or live-streaming invention claim appear in public text (2.6).
-1. `droxey`, `droxeybook`, `droxey-studio`, and `goblinRaid` are spelled exactly (2.7).
+1. `droxey`, `droxeybook`, and `goblinRaid` are spelled exactly (2.7).
 1. A search for each banned pattern (2.10), for "—" and "–", and for ";" in prose finds no hits.
 1. Sentences are mostly under 15 words, and none passes 25 without a reason (2.5).
 1. The format entry's done-when line passes (section 3).

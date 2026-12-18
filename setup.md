@@ -74,7 +74,6 @@ Link every published lesson from `_sidebar.md` after the file exists. Do not add
 
 ## Instructor examples
 
-- [Build your first guild](examples/guild-demo/README.md) includes an editable Reveal.js deck, speaker notes, and a runnable Git lab.
 
 ## Lesson instructor notes
 

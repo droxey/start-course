@@ -9,7 +9,7 @@ Task: add `lessons/env-vars.md` and link it from `_sidebar.md`. The rule is in `
 | Set | Bytes | Probe totals | Probe median | Judge totals | Judge median |
 | --- | ---: | --- | ---: | --- | ---: |
 | A full | 40427 | 10, 10 | 10 | 10, 10 | 10 |
-| B lesson bars | 1685 | 10, 10 | 10 | 10, 10 | 10 |
+| B lesson bars | 1682 | 10, 10 | 10 | 10, 10 | 10 |
 | C minimal | 197 | 10, 10 | 10 | 10, 10 | 10 |
 
 A does not beat B by 2 points. B does not beat C by 2 points. The rule drops A and B.
