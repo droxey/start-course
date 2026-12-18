@@ -7,7 +7,7 @@ This pack is for new courses. It does not change a live course.
 ## Start here
 
 1. [Example course outline](example-course-outline.md) shows a 4 week map and a 24 week map, with labs, demos, and repair points.
-1. ACS examples show one project shape at three levels. See below.
+1. CS examples show one project shape at three levels. See below.
 1. [Sample lesson](../lessons/sample_lesson.md) shows one lesson with 5 minute exit evidence.
 1. [Sample project](../assignments/sample_project.md) shows one graded team project.
 1. [Rubrics](../rubrics/README.md) holds the blank scoring forms.
@@ -16,9 +16,9 @@ This pack is for new courses. It does not change a live course.
 
 Each level uses the same project shape. Trace first. Build in milestones. Keep product, target knowledge, and demo in separate rows. The topic and the thinking change.
 
-1. [Easy, stack undo and redo](acs-stack-undo.md). One structure. Clear state changes.
-2. [Medium, LRU cache](acs-example.md). Two structures. One shared invariant.
-3. [Hard, graph search](acs-graph-search.md). Pick the search. Defend the path and cycle.
+1. [Easy, stack undo and redo](cs-stack-undo.md). One structure. Clear state changes.
+2. [Medium, LRU cache](cs-example.md). Two structures. One shared invariant.
+3. [Hard, graph search](cs-graph-search.md). Pick the search. Defend the path and cycle.
 
 A student can start easy, then reuse the shape when the work gets harder. A course can also pick the level that fits its target.
 

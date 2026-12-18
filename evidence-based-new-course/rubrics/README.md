@@ -50,7 +50,7 @@ These rules have no opt-out.
    The sample floor is five commits per person.
    The course may set a different floor.
    More activity earns no more learning points.
-4. No unvalidated AI or Jev score or mastery label decides a grade.
+4. No unvalidated AI or Judge score or mastery label decides a grade.
    It also never decides grouping or an intervention.
    A person reads the evidence.
    The person marks demonstrated, partial, or not yet.

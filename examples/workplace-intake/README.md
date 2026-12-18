@@ -1,4 +1,4 @@
-# Transfotech intake lesson example
+# Workplace intake lesson example
 
 Authoring example, not an approved syllabus or scheduled class.
 

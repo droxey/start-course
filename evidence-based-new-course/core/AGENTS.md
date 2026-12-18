@@ -42,7 +42,7 @@ More activity never means more learning.
 
 ## Scores and student data
 
-Never let an unvalidated LLM or Jev score decide a grade.
+Never let an unvalidated LLM or Judge score decide a grade.
 The same ban covers grouping and intervention.
 Validate a scorer and repeat its runs before anyone trusts it.
 Use demonstrated, partial, and not yet for learning results.

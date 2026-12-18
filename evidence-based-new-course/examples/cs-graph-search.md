@@ -1,44 +1,44 @@
-# ACS example, easy. Data structures, stack undo and redo
+# CS example, hard. Data structures, graph search
 
-Hey y'all. This is the easy ACS example for a new course. It does not describe a live course. It carries no live dates, rosters, or grades.
+Hey y'all. This is the hard CS example for a new course. It does not describe a live course. It carries no live dates, rosters, or grades.
 
-The shape matches the medium and hard examples. Trace first. Build in milestones. Grade product, target knowledge, and demo in separate rows. Here you use that shape for one structure and clear state changes.
+The shape matches the easy and medium examples. Trace first. Build in milestones. Grade product, target knowledge, and demo in separate rows. Here you use that shape to choose a search and defend the path.
 
-You type `cat`. You undo once. You type `r`.
+A depends on B and C. B depends on D. C depends on D. D depends on B.
 
-Predict it before you code. What text do you see? Can you redo?
+Predict it before you code. Can you build A? Where is the cycle?
 
-You see `car`. Redo is gone. A new edit clears the redo stack.
+You cannot build A. B and D wait on each other. Your tool must name that cycle.
 
 ## What you build
 
-Your team builds a small text editor core in Python 3. Use the standard library only.
+Your team builds a dependency checker in Python 3. Use the standard library only.
 
-1. `type_text(text)` adds text and clears redo.
-2. `delete(count)` removes up to that many characters.
-3. `undo()` reverses the last edit. It does nothing when undo is empty.
-4. `redo()` reapplies the last undone edit. It does nothing when redo is empty.
-5. `text()` returns the current text.
+1. `add_edge(item, needs)` records one directed edge.
+2. `reachable(start)` returns every item the start can reach.
+3. `shortest_path(start, goal)` returns one shortest path by edge count, or `None`.
+4. `find_cycle()` returns one cycle, or `None` when the graph has none.
+5. A missing start or goal raises `KeyError`.
 6. One command runs the tests from a clean clone: `python3 -m unittest -v`.
 
-Use two stacks that you build and name. Do not hide history in a library undo tool.
+Store the graph as an adjacency list. Use breadth first search for shortest path. Use depth first search with states for the cycle check.
 
 ## Target knowledge
 
 Each person shows this knowledge. The team repo alone does not show it.
 
-1. Trace both stacks after an edit, undo, and new edit.
-2. Say why a new edit clears redo.
-3. State the invariant. Each edit sits in one stack at a time.
-4. Explain the cost. Push and pop take O(1) time, apart from text size.
-5. Name one edge case and its test. Empty undo is a good place to look.
+1. Trace the queue, visited set, and parent map for one search.
+2. Say why breadth first search finds a shortest path by edge count.
+3. State the cycle invariant. A gray node sits on the current depth first path.
+4. Explain the cost. Each search takes O(V + E) time with an adjacency list.
+5. Name one edge case and its test. A self loop is a good place to look.
 
 ## Correctness stays separate
 
 | Row | Evidence |
 | --- | --- |
-| Correctness | The editor meets the six product rules. Tests pass from a clean clone. |
-| Target knowledge | You trace both stacks, state the invariant, and explain the cost. |
+| Correctness | The checker meets the six product rules. Tests pass from a clean clone. |
+| Target knowledge | You trace both searches, state the invariant, and explain the cost. |
 | Individual demo | You make one small change and answer one delayed question, unaided. |
 
 Passing tests can earn the correctness row. Passing tests alone never earn the target row.
@@ -49,11 +49,11 @@ Rows use demonstrated, partial, or not yet. No unvalidated model label decides a
 
 The lesson ends with 5 minutes of exit evidence. Work alone, with no AI tool and no teammate help.
 
-You type `hi`. You type `!`. You undo. You type `?`.
+Edges are A to B, A to C, B to D, and C to E. D also points to E.
 
-1. What text do you see?
-2. What sits in each stack?
-3. Why can redo do nothing here?
+1. What is one shortest path from A to E?
+2. When do you mark a node visited?
+3. Why does that timing matter?
 
 Three short answers. A wrong trace helps me plan the next repair.
 
@@ -63,10 +63,10 @@ Your instructor sets the dates.
 
 | Milestone | Your team hands in |
 | --- | --- |
-| 1. Trace first | A hand trace of the `cat` case. No editor code yet. |
-| 2. First slice | Type, delete, and undo work. Tests cover empty undo. |
+| 1. Trace first | Hand traces for breadth first and depth first search. No checker code yet. |
+| 2. First slice | Reachable and shortest path work. Tests cover a missing node. |
 | 3. Peer uptake | One tested idea from another team. |
-| 4. Full editor | Redo works. A new edit clears redo. README shows the test command. |
+| 4. Full checker | Cycle check works. Tests cover a self loop and a clean graph. README shows the test command. |
 | 5. Demos | Each person gives an individual demo. |
 
 The sample process floor is five commits per person, spread across the milestones. More commits do not mean more learning. Commits, chat, hours, and AI output never count alone.
@@ -107,12 +107,12 @@ Message count earns no row.
 
 Each person demos alone for 5 to 7 minutes. Demos run live by default, with another format when needed. Bring the team repo at the submitted commit.
 
-1. Make one small current change your instructor names. One example is `can_undo()`.
-2. Answer one short delayed question from work 1 to 2 weeks back. Expect a changed case.
+1. Make one small current change your instructor names. One example is `dependents(item)`, which lists direct incoming edges.
+2. Answer one short delayed question from work 1 to 2 weeks back. Expect a changed graph.
 
 Say your plan before you type. Run the tests before you call it done.
 
-The next project demo holds one delayed item from this editor, 1 to 2 weeks later.
+The next project demo holds one delayed item from this graph, 1 to 2 weeks later.
 
 ## Repair and retry
 

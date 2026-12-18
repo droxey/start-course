@@ -9,15 +9,15 @@ This file is for instructors and agents standing up a course repo. It is not a p
 1. Clone this repo, or use it as the GitHub template.
 2. Replace every `ALL_CAPS` token. Search for `COURSE_`, `REPO_NAME`, `GITHUB_ORG`, `INSTRUCTOR_EMAIL`.
 3. Set `index.html` title, description, author, `repo`, `name`, `search.namespace`, and OG URLs.
-4. Rewrite `README.md` as this course's syllabus. Keep the ACS-3220 section order.
+4. Rewrite `README.md` as this course's syllabus. Keep the CS-3220 section order.
 5. After you add `web/logo-icononly.svg`, set `logo: 'web/logo-icononly.svg'` in `index.html`.
 
 `_sidebar.md` and `package.json` have no tokens. Link new lessons in `_sidebar.md` after the files exist on disk.
 
 | Token | Where | Example |
 | ----- | ---- | ------- |
-| `COURSE_TITLE` | `index.html` title + OG, `README.md` H1 | `ACS 3220: Docker, DevOps, & Deployments` |
-| `COURSE_NAME` | Docsify sidebar name | `ACS 3220` |
+| `COURSE_TITLE` | `index.html` title + OG, `README.md` H1 | `CS 3220: Docker, DevOps, & Deployments` |
+| `COURSE_NAME` | Docsify sidebar name | `CS 3220` |
 | `COURSE_DESCRIPTION` | meta description, syllabus pitch | one paragraph |
 | `COURSE_WHY` | `README.md` why block | one paragraph |
 | `COURSE_INSTRUCTOR` | author meta | `Dani Roxberry` |
@@ -30,8 +30,8 @@ This file is for instructors and agents standing up a course repo. It is not a p
 | `COURSE_OUTCOME_1` … `_4` | `README.md` outcomes | action-verb outcome |
 | `COURSE_START` / `COURSE_END` | `README.md` schedule | term dates |
 | `COURSE_MEETING_DAYS` / `COURSE_MEETING_TIME` | `README.md` schedule | `Mon/Wed` / `4:00pm–5:30pm PT` |
-| `GITHUB_ORG` | OG URLs, `repo` | `droxey` or `Tech-at-DU` |
-| `REPO_NAME` | OG URLs, `repo`, search namespace | `ACS-3220-Docker-DevOps-Deployments` |
+| `GITHUB_ORG` | OG URLs, `repo` | `droxey` or `your-org` |
+| `REPO_NAME` | OG URLs, `repo`, search namespace | `CS-3220-Docker-DevOps-Deployments` |
 | `LESSON_TITLE` | `templates/LESSON_TEMPLATE.md` H1, syllabus schedule | topic name, not `Lesson 1` |
 | `CONCEPT_1` … `_3` | lesson starter objectives / TT | topic terms |
 | `DATE_*` / `HOLIDAY_NAME` | syllabus schedule | session dates |
@@ -74,7 +74,6 @@ Link every published lesson from `_sidebar.md` after the file exists. Do not add
 
 ## Instructor examples
 
-- [Build your first guild](examples/guilds.run/README.md) includes an editable Reveal.js deck, speaker notes, and a runnable Git lab.
 
 ## Lesson instructor notes
 
@@ -116,7 +115,7 @@ Class recurrence / Zoom invite rules live in [CALENDAR.md](CALENDAR.md) (instruc
 
 ## Slack Course Channels
 
-Channel naming (`#acs-xxxx`), invites, and send guardrails live in [SLACK.md](SLACK.md) (instructor/agent ops only — do not link from `_sidebar.md`).
+Channel naming (`#cs-xxxx`), invites, and send guardrails live in [SLACK.md](SLACK.md) (instructor/agent ops only — do not link from `_sidebar.md`).
 
 ## Agent jobs
 

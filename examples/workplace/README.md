@@ -1,4 +1,4 @@
-# Transfotech example syllabus
+# Workplace example syllabus
 
 Illustrative curriculum and lesson assets; not the final academy syllabus.
 

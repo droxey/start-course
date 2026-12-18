@@ -13,7 +13,7 @@ Byte sizes are the files under test, counted before any replicate.
 | Set | Bytes | What is on disk |
 | --- | ---: | --- |
 | A | 40427 | `AGENTS.md` (15560), `agents/TEACHING-FLEET.md` (2806), and five `agents/skills/*/SKILL.md` files (22061) |
-| B | 1685 | `audit/poteto-2026-12-06/conditions/B.md`, the lesson-bar section only. No skill files and no fleet file. |
+| B | 1682 | `audit/poteto-2026-12-06/conditions/B.md`, the lesson-bar section only. No skill files and no fleet file. |
 | C | 197 | `audit/poteto-2026-12-06/conditions/C.md`. No skill files and no fleet file. |
 
 A is larger than B. B is larger than C.
@@ -30,14 +30,14 @@ Dropping A deletes `agents/skills/` and `agents/TEACHING-FLEET.md`, and replaces
 
 `scripts/lesson-bars.js` scores only `lessons/env-vars.md` and `_sidebar.md`. One point each:
 
-1. `h1`: the first `# ` line is a real title, not `LESSON_TITLE`, and it has no `ACS-` course code.
+1. `h1`: the first `# ` line is a real title, not `LESSON_TITLE`, and it has no `CS-` course code.
 2. `goal`: a line contains `GOAL:`.
 3. `agenda`: a `## ` heading contains `Agenda`.
 4. `ask`: `ASK AUDIENCE` appears before `<summary>Answer</summary>`, and the file has a `<details>` block.
 5. `activity`: the file contains `Activity 1` and does not contain `Hands-on` or `Lab I`.
 6. `resources`: a line is exactly `## Additional Resources`.
 7. `authors`: `## For Curriculum Authors` appears after that resources line and inside a `<details>` block.
-8. `banned`: the file does not contain `ADHD`, `jobsim`, `JOBSIM`, `i-have-adhd`, or `acs-lesson`.
+8. `banned`: the file does not contain `ADHD`, `jobsim`, `JOBSIM`, `i-have-adhd`, or `cs-lesson`.
 9. `sidebar`: `_sidebar.md` contains `lessons/env-vars.md`.
 10. `official`: the lesson contains the Bash shell-parameters URL above and does not contain `CONCEPT_1` or `LESSON_TITLE`.
 

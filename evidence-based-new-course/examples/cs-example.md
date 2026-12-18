@@ -1,4 +1,4 @@
-# ACS example, medium. Data structures, an LRU cache
+# CS example, medium. Data structures, an LRU cache
 
 This is the medium filled example for a new course. It does not describe a live course, and it carries no live course dates, rosters, or grades.
 

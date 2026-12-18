@@ -1,4 +1,4 @@
-# Transfotech course notes (December 2026)
+# Workplace course notes (December 2026)
 
 These are notes for this particular job, not standards imposed on all Start Course clones. The 24-week program is confirmed; the detailed syllabus, sequencing, practice target, and project choices remain proposals. The illustrative curriculum plan is a checkable example, not the approved curriculum.
 

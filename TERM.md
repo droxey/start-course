@@ -1,6 +1,6 @@
 # Term Start And Course Plan
 
-Instructor/agent checklist for standing up an ACS course and opening day 1. Not a published syllabus page. Do not link from `_sidebar.md`.
+Instructor/agent checklist for standing up a CS course and opening day 1. Not a published syllabus page. Do not link from `_sidebar.md`.
 
 **Agents:** read this file before any course-plan or day-1 work. Execute autonomous steps; stop and ask Dani for approval gates listed below.
 
@@ -29,7 +29,7 @@ Always update README **`## Schedule`** when the session list or dates change.
 
 ## Day-1 Launch
 
-1. **Slack invites** to existing `#acs-xxxx` (`xxxx` = 4-digit course code from the repo prefix). Channels are usually already created — invites only. When Dani hands an Ellucian roster CSV/list, add those people. Details: [SLACK.md](SLACK.md).
+1. **Slack invites** to existing `#cs-xxxx` (`xxxx` = 4-digit course code from the repo prefix). Channels are usually already created — invites only. When Dani hands an Ellucian roster CSV/list, add those people. Details: [SLACK.md](SLACK.md).
 2. **Calendar series** once term dates are set: draft the full recurrence (Zoom bits + holiday EXDATEs), then **ask for approval before creating** events. Details: [CALENDAR.md](CALENDAR.md).
 3. **Docsify / GitHub Pages**: usually already live — **verify** the course site before day 1; fix only if broken.
 

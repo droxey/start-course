@@ -1,4 +1,4 @@
-<!-- Copy into the Transfotech scope's lessons directory. Fill every prompt and register the lesson. -->
+<!-- Copy into the Workplace scope's lessons directory. Fill every prompt and register the lesson. -->
 # LESSON_TITLE
 
 **GOAL:** State the job outcome students can demonstrate.

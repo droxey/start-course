@@ -101,7 +101,7 @@ These protect Dani, her learners, and her reputation. Each one has a positive ta
 
 ### 2.7 Names and identity
 
-- Spell these exactly: `droxey`, `droxeybook`, `musexmachine`, `goblinRaid`. Never capitalize or "correct" them.
+- Spell these exactly: `droxey`, `droxeybook`, `goblinRaid`. Never capitalize or "correct" them.
 - Dani uses she/her.
 - Public blog pages show `droxey` as the author, never her full name.
 - Social accounts post as the person, not a company. Smith's data: people follow people.
@@ -175,7 +175,7 @@ In `droxey/start-course`, copy `templates/LESSON_TEMPLATE.md` to a new `lessons/
 
 Dani's locked decisions. They win over the current template text if the two differ:
 
-- **ACS agenda length.** Agenda times sum to 120 minutes for ACS courses: 110 minutes of work plus a 10-minute break.
+- **CS agenda length.** Agenda times sum to 120 minutes for CS courses: 110 minutes of work plus a 10-minute break.
 - **Pulse checks.** Write each one as `> **ASK AUDIENCE:** <question, 60 seconds or less>` with no emoji. Follow it with a `<details><summary>Answer</summary>` block that names the failure mode, command, or constraint, never a definition recap. Teacher talk runs 30 to 40 minutes with 3 or 4 pulse checks.
 - **Author notes.** After `## Additional Resources`, add one `<details>` block with `<summary>For Curriculum Authors</summary>` and the heading `## For Curriculum Authors` (Title Case) inside it. Subsections are `### In Class`, `### Facilitator Notes`, and `### Expert Follow-Ups`. All instructor direction goes there and nowhere else.
 
@@ -229,7 +229,7 @@ Job: carry one teaching beat per slide while Dani talks.
 - Under the title, use at most 3 short lines, one code block, or one visual. Split anything longer.
 - Put speaker notes in `<aside class="notes">`. Notes hold the spoken words, the expected pulse-check answer, and timing. Never put content learners must read in the notes.
 - Keep one recognizable look per course, and caption every figure (3.4).
-- Treat staged slide tooling (SmallDocs, the Reveal.js lesson example) as unverified until Dani approves it.
+- Treat staged slide tooling (new slide renderers and example decks) as unverified until Dani approves it.
 
 Done when every slide has one idea, every code sample runs, and the notes add delivery, not new content.
 
@@ -252,7 +252,7 @@ Done when two reviewers could score one submission from the checkboxes alone and
 
 Job: move one learner forward one step.
 
-- Use private channels only: the student's email, an LMS comment, or a one-to-one. Never `#general`, `#acs-*`, or `#faculty-acs`. Never write grades or scores anywhere in Slack, including DMs.
+- Use private channels only: the student's email, an LMS comment, or a one-to-one. Never `#general`, `#cs-*`, or `#faculty-cs`. Never write grades or scores anywhere in Slack, including DMs.
 - Follow Dani's order. Name what works and why. Name the one change that matters most. Give the next action and a check for it.
 - Give a hint before the answer when the learner can find it.
 - If the learner is discouraged, acknowledge the time spent and ask what one specific attempt produced.
@@ -282,11 +282,11 @@ Done when the subject names the ask, the first line repeats it, and nothing in t
 Job: get a quick answer or action without a meeting.
 
 - Lead with the ask or the update in one message, never a run of fragments.
-- Know the room. In Dani's ACS Slack, `#general` and `#acs-*` are student-facing. `#faculty-acs` is faculty-only, and administrators read it. Assume other users are students unless known otherwise.
+- Know the room. In Dani's CS Slack, `#general` and `#cs-*` are student-facing. `#faculty-cs` is faculty-only, and administrators read it. Assume other users are students unless known otherwise.
 - Student channels: warm and direct, at most one emoji per message as a visual marker. Faculty channels: professional, no emoji, no slang.
 - Shape announcements this way. Line 1 states the ask. Then 1 or 2 lines of what and why. Then where: calendar, channel, or link. Then one CTA.
 - Student meeting text uses Dani's Zoom and appointment links from her saved course setup. Never Google Meet. Never schedule student meetings on Fridays or weekends.
-- Write course codes as `ACS-4931` in text, with no section suffix, and as `ACS 4931` in calendar titles.
+- Write course codes as `CS-4931` in text, with no section suffix, and as `CS 4931` in calendar titles.
 - Keep grades, private feedback, and other people's personal details out of channels.
 - Every message is a draft until Dani approves the exact text and channel.
 
@@ -376,7 +376,7 @@ Mark each item pass or fail. Any fail sends the draft back to the rule it cites.
 1. The first line or headline states the payoff, problem, or concrete observation (2.2).
 1. Every number, name, date, quote, command, and link traces to a source you opened or to Dani's words. No `[VERIFY]` marks remain unless Dani agreed to ship with them (2.6, 2.8).
 1. No student names, grades, private messages, secrets, diagnosis labels, or live-streaming invention claim appear in public text (2.6).
-1. `droxey`, `droxeybook`, `musexmachine`, and `goblinRaid` are spelled exactly (2.7).
+1. `droxey`, `droxeybook`, and `goblinRaid` are spelled exactly (2.7).
 1. A search for each banned pattern (2.10), for "—" and "–", and for ";" in prose finds no hits.
 1. Sentences are mostly under 15 words, and none passes 25 without a reason (2.5).
 1. The format entry's done-when line passes (section 3).

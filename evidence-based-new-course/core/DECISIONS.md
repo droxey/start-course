@@ -49,7 +49,7 @@ Do not leave a locked choice only in chat.
 
 ### No unvalidated automated mastery calls
 
-- Decision: An unvalidated LLM or Jev percentage or label never decides grades, grouping, or intervention. Results read demonstrated, partial, or not yet.
+- Decision: An unvalidated LLM or Judge percentage or label never decides grades, grouping, or intervention. Results read demonstrated, partial, or not yet.
 - Reason: A scorer needs validation and repeated runs first.
 - Canon: [AGENTS.md](AGENTS.md)
 
