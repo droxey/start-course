@@ -10,4 +10,4 @@ Before writing any student-facing or public prose (lessons, slides, rubrics, fee
 
 Follow [UNIVERSAL_WORKFLOW.md](UNIVERSAL_WORKFLOW.md) for project work. Sections B and C apply globally. Section A stays project-specific. Existing approval gates in that file control conflicts.
 
-This repo is public. Never commit personal data, company names, or secrets. Run `npm install` once so `.githooks/` blocks them at commit time; CI (`pii-gate`) blocks them again. Use `instructor@example.com`-style placeholders. Keep the company/person denylist in the untracked `.pii-denylist` file, never in the tree. Run `npm run check-pii` to scan every tracked file.
+This repo is public. Never commit personal data, company names, or secrets. Run `npm install` once so `.githooks/` blocks them at commit time; CI (`pii-gate`) blocks them again. Use `instructor@example.com`-style placeholders. Keep the company/person denylist in the untracked `.pii-denylist` file (one name per line; start a line with `=` to match its exact case only), never in the tree. CI reads the same list from the `PII_DENYLIST` secret. Run `npm run check-pii` to scan every tracked file.

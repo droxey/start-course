@@ -76,9 +76,13 @@ function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function denylistPattern(term) {
+// An entry that starts with "=" matches its exact case only, so a product
+// name that is also a common lowercase word (like a CSS keyword) stays usable.
+function denylistPattern(entry) {
+  const exact = entry.startsWith("=");
+  const term = exact ? entry.slice(1).trim() : entry;
   const body = term.split(/\s+/).map(escapeRegExp).join("[\\s_-]+");
-  return new RegExp(`(?<![A-Za-z0-9])${body}(?![A-Za-z0-9])`, "gi");
+  return new RegExp(`(?<![A-Za-z0-9])${body}(?![A-Za-z0-9])`, exact ? "g" : "gi");
 }
 
 function globToRegExp(glob) {
