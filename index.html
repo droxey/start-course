@@ -140,6 +140,18 @@
         },
         plugins: [
           function (hook) {
+            // Keep site-root artifact links inside this site's base path on project Pages sites.
+            hook.doneEach(function () {
+              var path = window.location.pathname
+              var base = path.replace(/index\.html$/, '')
+              if (!base.endsWith('/')) base = base.replace(/\/?$/, '/')
+              if (base === '/') return
+              document.querySelectorAll('.markdown-section a[href^="/"]').forEach(function (a) {
+                var href = a.getAttribute('href')
+                if (href.startsWith('//') || href.startsWith(base)) return
+                a.setAttribute('href', base.replace(/\/$/, '') + href)
+              })
+            })
             hook.ready(function () {
               var root = document.querySelector('.search') || document.body
               var strip = function () {

@@ -92,7 +92,7 @@ test("reference definitions elsewhere in the lesson count for required sections"
   const moved = lesson.replace(/^\[([^\]]+)\]: (https:\/\/\S+)$/gm,"").replace("## Objectives",spec.officialSources.map((u,i)=>`[src${i}]: ${u}`).join("\n")+"\n\n## Objectives").replace(/\]\((https:\/\/developer\.mozilla[^)]*)\)/g,(m,u)=>`][src${spec.officialSources.indexOf(u)}]`);
   assert.equal(check(trans({lesson:moved}),"official"),true);
 });
-test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);assert.equal(report.results.length,1);});
+test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);const example=report.results.find(r=>r.scope===scope.root&&r.path===spec.path);assert.ok(example);assert.equal(example.pass,true);});
 test("missing grader link and broken grader smoke test prevent approval",t=>{
   const dir=tempRepo(t);
   const scoped=path.join(dir,scope.root); fs.cpSync(base,scoped,{recursive:true});
