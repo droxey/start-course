@@ -4,7 +4,8 @@ const BANNED = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "acs-lesson"];
 const OFFICIAL =
   "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html";
 
-function scoreLesson({ lesson, sidebar }) {
+function scoreLesson(input) {
+  const { lesson, sidebar } = input ?? {};
   const text = lesson == null ? "" : String(lesson);
   const side = sidebar == null ? "" : String(sidebar);
   const lines = text.split(/\r?\n/);
