@@ -9,8 +9,8 @@ Requires Node.js 22 or later. No extra packages or network calls are needed by t
 ```sh
 npm test
 npm run check-links
-npm run check-lessons -- --root examples/cs
-npm run check-lessons -- --root examples/workplace
+npm run validate-lessons -- --root examples/cs
+npm run validate-lessons -- --root examples/workplace
 ```
 
 The root template and existing CS clones remain backward-compatible: `npm test` continues to run the original tests and also runs the new regression suite. If there is no root `lesson-quality.json`, the new production gate reports `skipped: true` in `npm test`. An explicit `npm run check-lessons` fails when the manifest is missing. A skip does not mean a course passed validation.
