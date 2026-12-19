@@ -75,3 +75,12 @@ test("condition snapshots keep the pre-registered byte sizes", () => {
   assert.match(rule, /at least 2 points/);
   assert.match(rule, /40427/);
 });
+
+test("missing or null input scores an empty lesson instead of crashing", () => {
+  for (const input of [undefined, null, {}, { lesson: null, sidebar: null }]) {
+    const result = scoreLesson(input);
+    assert.equal(result.checks.length, 10);
+    assert.equal(result.total, 1);
+    assert.equal(result.checks.find((check) => check.id === "banned").pass, true);
+  }
+});
