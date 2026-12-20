@@ -97,7 +97,7 @@ Never use pooled totals alone.
 
 ## Judge check
 
-Model: judge-1.14.0.
+Model: Judge 1.14.0.
 Run: 67.
 
 - Individual demo: 81%
