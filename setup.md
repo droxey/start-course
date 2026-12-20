@@ -74,6 +74,9 @@ Link every published lesson from `_sidebar.md` after the file exists. Do not add
 
 ## Instructor examples
 
+- [CS lesson fixture](examples/cs/lessons/http-status.md) shows a lesson that passes the baseline `cs` profile.
+- [Workplace example syllabus](examples/workplace/README.md) shows the stricter `workplace` profile, a 24-week plan, and a Docker-graded assignment.
+- [Workplace intake lesson](examples/workplace-intake/README.md) pairs one lesson with a starter file, a rubric, and a grader.
 
 ## Lesson instructor notes
 
