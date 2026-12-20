@@ -134,10 +134,10 @@ Instructor/agent decision log for CS course ops. Not a published syllabus page. 
 - **Reason:** Dani 2026-09-21 — wants it called LESSON_TEMPLATE; bar fixes are baseline for the starter, not Lesson1-specific.
 - **Canon:** templates/LESSON_TEMPLATE.md; AGENTS.md; cs-lesson1-only-template; cs-lesson-plan.
 
-### Judge CS pilot order
+### Judge pilot order for CS
 
 - **Decision:** Pilot Judge on CS workflows in this order: (5) executor-done on one CS-4210 section patch, then (4) bar compliance smoke on Interfaces/Protocols-class lessons. Judge densifies Choice/Score/Noul judgments between TERM gates only — does not replace Writer, human content review, calendar approve, Slack confirm-before-send, snippet Code Review, or DECISIONS.md.
-- **Reason:** Dani 2026-09-21 approved Judge’s proposed pilot order.
+- **Reason:** On 2026-09-21, Dani approved this pilot order.
 - **Canon:** agents/TEACHING-FLEET.md; TERM.md human gates; Teacher ↔ Judge handoff.
 
 ## 2026-10-08 — Agent file name
