@@ -17,7 +17,7 @@ const SKIP_DIRS = new Set([
   "audit",
 ]);
 const TEXT_EXT = new Set([".md", ".html", ".css", ".js", ".json"]);
-const PLACEHOLDER = /\b(COURSE_[A-Z0-9_]+|REPO_NAME|GITHUB_ORG|INSTRUCTOR_EMAIL|GRADESCOPE_URL|RECORDINGS_URL|PREREQUISITE_[0-9]+(?:_URL)?|TUTORIAL_URL|LESSON_TITLE|DATE_[A-Z0-9_]+|HOLIDAY_NAME|TUTORIAL_NAME|CHALLENGE_NAME|CONCEPT_[0-9]+)\b/g;
+const PLACEHOLDER = /\b(COURSE_[A-Z0-9_]+|REPO_NAME|GITHUB_ORG|INSTRUCTOR_EMAIL|GRADESCOPE_URL|RECORDINGS_URL|PREREQUISITE_[0-9]+(?:_URL)?|TUTORIAL_URL|LESSON_TITLE|DATE_[A-Z0-9_]+|HOLIDAY_NAME|TUTORIAL_NAME|CHALLENGE_NAME|CONCEPT_[0-9]+|ACTIVITY_AI_ALLOWED|EXIT_PROMPT|EXIT_SUBMISSION_PLACE|BEFORE_NEXT_SESSION|SUBMISSION_PLACE|FIRST_STUCK_STEP)\b/g;
 const MD_LINK = /\[(?:[^\]]*)\]\(([^)]+)\)/g;
 const MD_REF_DEF = /^\s*\[(?:[^\]]+)\]:\s*<?([^\s>]+)>?/gm;
 const HREF = /(?:href|src)=["']([^"']+)["']/g;
@@ -69,7 +69,9 @@ function run(root = ROOT) {
     const text = fs.readFileSync(file, "utf8");
     const dir = path.dirname(file);
 
-    for (const match of text.matchAll(PLACEHOLDER)) {
+    // Gate scripts and their tests define the tokens; they are not course content.
+    const isGateScript = rel.split(path.sep)[0] === "scripts" && file.endsWith(".js");
+    for (const match of isGateScript ? [] : text.matchAll(PLACEHOLDER)) {
       const key = `${rel}:${match[1]}`;
       if (!placeholders.has(key)) placeholders.set(key, { file: rel, token: match[1] });
     }

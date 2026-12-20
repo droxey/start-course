@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const PROFILES = Object.freeze({ cs: null, workplace: { instruction: 110, break: 10 } });
-const PLACEHOLDER = /\b(?:LESSON_TITLE|CONCEPT_\d+|COURSE_[A-Z0-9_]+|REPO_NAME|GITHUB_ORG|INSTRUCTOR_EMAIL|GRADESCOPE_URL|RECORDINGS_URL|PREREQUISITE_\d+(?:_URL)?|TUTORIAL_URL|DATE_[A-Z0-9_]+|HOLIDAY_NAME|TUTORIAL_NAME|CHALLENGE_NAME)\b/;
+const PLACEHOLDER = /\b(?:LESSON_TITLE|CONCEPT_\d+|COURSE_[A-Z0-9_]+|REPO_NAME|GITHUB_ORG|INSTRUCTOR_EMAIL|GRADESCOPE_URL|RECORDINGS_URL|PREREQUISITE_\d+(?:_URL)?|TUTORIAL_URL|DATE_[A-Z0-9_]+|HOLIDAY_NAME|TUTORIAL_NAME|CHALLENGE_NAME|ACTIVITY_AI_ALLOWED|EXIT_PROMPT|EXIT_SUBMISSION_PLACE|BEFORE_NEXT_SESSION|SUBMISSION_PLACE|FIRST_STUCK_STEP)\b/;
 const BANNED = /ADHD|jobsim|job simulator|cs-lesson/i;
 const LINK = /(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)/g;
 const targets = text => [...text.matchAll(LINK)].map(m => m[1]);
