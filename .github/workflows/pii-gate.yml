@@ -40,6 +40,10 @@ jobs:
             range="$PR_BASE..$PR_HEAD"
           elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             range="origin/$DEFAULT_BRANCH..$AFTER"
+          elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # A force-push removed the old tip, so scan every message in the new history.
+            echo "Old tip $BEFORE is gone (force-push). Scanning all commit messages."
+            range="$AFTER"
           else
             range="$BEFORE..$AFTER"
           fi
