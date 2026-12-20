@@ -69,7 +69,9 @@ function run(root = ROOT) {
     const text = fs.readFileSync(file, "utf8");
     const dir = path.dirname(file);
 
-    for (const match of text.matchAll(PLACEHOLDER)) {
+    // Gate scripts and their tests define the tokens; they are not course content.
+    const isGateScript = rel.split(path.sep)[0] === "scripts" && file.endsWith(".js");
+    for (const match of isGateScript ? [] : text.matchAll(PLACEHOLDER)) {
       const key = `${rel}:${match[1]}`;
       if (!placeholders.has(key)) placeholders.set(key, { file: rel, token: match[1] });
     }
