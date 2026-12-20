@@ -155,7 +155,11 @@ function makeRepo() {
 }
 
 function commit(dir, message, env = {}) {
-  return spawnSync("git", ["commit", "-q", "-m", message], {
+  // hooksPath goes on the command line as well as in the stored config set
+  // by makeRepo: an environment that filters stored .git/config (managed
+  // git wrappers do this) would otherwise run no hooks at all, and the
+  // blocking tests below would silently test nothing.
+  return spawnSync("git", ["-c", "core.hooksPath=.githooks", "commit", "-q", "-m", message], {
     cwd: dir,
     env: { ...process.env, PII_DENYLIST: "", GITLEAKS_SKIP: "1", ...env },
     encoding: "utf8",
