@@ -25,7 +25,8 @@ Update its links when you move it.
 
 ## Replace the placeholders
 
-Search for `COURSE_`, `DATE_`, `_URL`, `REPO_NAME`, and `GITHUB_ORG`.
+Search for `COURSE_`, `DATE_`, `_URL`, `REPO_NAME`, `GITHUB_ORG`, `CONCEPT_`, `LESSON_TITLE`, `EXIT_`, and `_PLACE`.
+Run `npm run check-links`. It lists every token it still finds.
 Replace every token or delete the row that holds it.
 
 | Token | Where | What goes there |
@@ -48,6 +49,9 @@ Replace every token or delete the row that holds it.
 | `DATE_*` and `HOLIDAY_NAME` | Syllabus schedule | Real session dates |
 | `LESSON_TITLE` | Lesson heading and schedule | Topic name |
 | `CONCEPT_1` to `CONCEPT_3` | Lesson template | Terms for that lesson |
+| `ACTIVITY_AI_ALLOWED` | Lesson template | The activity where AI use is allowed |
+| `EXIT_PROMPT` and `EXIT_SUBMISSION_PLACE` | Lesson template | The exit prompt and where answers go |
+| `BEFORE_NEXT_SESSION`, `SUBMISSION_PLACE`, and `FIRST_STUCK_STEP` | Lesson template | Wrap up: work due, where it goes, first step when stuck |
 | `TUTORIAL_NAME` and `TUTORIAL_WHY` | Syllabus | Tutorial name and reason |
 | `SUBMISSION_SYSTEM` and `SUBMISSION_URL` | Syllabus | Where work goes |
 | `RETRY_WINDOW` | Syllabus | Days a student has for a retry |

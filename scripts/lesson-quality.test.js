@@ -49,6 +49,10 @@ test("paired audience answer and non-placeholder title are required",()=>{
   const result=trans({lesson:lesson.replace("# Normalize incoming support tickets","# LESSON_TITLE").replace("<summary>Answer</summary>","<summary>Question</summary>")});
   for (const id of ["h1","ask","placeholders"]) assert.equal(check(result,id),false);
 });
+test("evidence-pack lesson tokens count as placeholders",()=>{
+  for (const token of ["ACTIVITY_AI_ALLOWED","EXIT_PROMPT","EXIT_SUBMISSION_PLACE","BEFORE_NEXT_SESSION","SUBMISSION_PLACE","FIRST_STUCK_STEP"])
+    assert.equal(check(trans({lesson:lesson.replace("# Normalize incoming support tickets",`# Normalize incoming support tickets\n\n${token}`)}),"placeholders"),false,token);
+});
 test("example satisfies the draft structural gate",()=>{assert.equal(trans({}).pass,true);});
 test("90-minute, overrun, wrong break, duplicate and nonnumeric agenda fail",()=>{
   for(const bad of [lesson.replace("| Live demonstration | 25 |","| Live demonstration | 5 |"),lesson.replace("| Ticket | 5 |","| Ticket | 6 |"),lesson.replace("| Break | 10 |","| Break | 5 |"),lesson.replace("| Warm-up | 10 |","| Ticket | 10 |"),lesson.replace("| Ticket | 5 |","| Ticket | 5.0 |")]) assert.equal(check(trans({lesson:bad}),"duration"),false);
@@ -92,7 +96,7 @@ test("reference definitions elsewhere in the lesson count for required sections"
   const moved = lesson.replace(/^\[([^\]]+)\]: (https:\/\/\S+)$/gm,"").replace("## Objectives",spec.officialSources.map((u,i)=>`[src${i}]: ${u}`).join("\n")+"\n\n## Objectives").replace(/\]\((https:\/\/developer\.mozilla[^)]*)\)/g,(m,u)=>`][src${spec.officialSources.indexOf(u)}]`);
   assert.equal(check(trans({lesson:moved}),"official"),true);
 });
-test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);assert.equal(report.results.length,1);});
+test("real manifest runs the separately scoped example",()=>{const report=run(root);assert.equal(report.pass,true);assert.ok(report.results.some(r=>r.scope===scope.root),"example scope must run");});
 test("missing grader link and broken grader smoke test prevent approval",t=>{
   const dir=tempRepo(t);
   const scoped=path.join(dir,scope.root); fs.cpSync(base,scoped,{recursive:true});

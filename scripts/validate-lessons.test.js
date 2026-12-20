@@ -75,6 +75,9 @@ test("unclosed details, early notes, duplicate resources, and placeholders fail"
   fails("authors", { lesson: lesson.replace("## Agenda", "## For Curriculum Authors\n\n## Agenda") });
   fails("resources", { lesson: lesson.replace("## Additional Resources", "## Additional Resources\n\n## Additional Resources") });
   fails("placeholders", { lesson: lesson.replace("You are on the engineering", "CONCEPT_2 on the engineering") });
+  for (const token of ["ACTIVITY_AI_ALLOWED", "EXIT_PROMPT", "EXIT_SUBMISSION_PLACE", "BEFORE_NEXT_SESSION", "SUBMISSION_PLACE", "FIRST_STUCK_STEP"]) {
+    fails("placeholders", { lesson: lesson.replace("You are on the engineering", `${token} on the engineering`) });
+  }
 });
 test("90 minutes, wrong break, mismatched agenda, and broken anchors fail", () => {
   fails("timing", { lesson: lesson.replaceAll("30m Activity 2", "10m Activity 2").replaceAll("#30m-activity-2", "#10m-activity-2") });

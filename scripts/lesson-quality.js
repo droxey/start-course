@@ -119,7 +119,7 @@ function validateLesson({ lesson, sidebar, spec, profile, rubric, delivered = fa
     const banned = ["ADHD", "jobsim", "JOBSIM", "i-have-adhd", "cs-lesson"].filter(w => text.includes(w));
     add("cs-language", banned.length === 0, banned, "Apply the existing CS terminology policy.");
   }
-  const placeholders = String(lesson).match(/\b(?:LESSON_TITLE|CONCEPT_\d+|TODO|TBD|RECORDINGS_URL|COURSE_[A-Z_]+)\b/g) || [];
+  const placeholders = String(lesson).match(/\b(?:LESSON_TITLE|CONCEPT_\d+|TODO|TBD|RECORDINGS_URL|COURSE_[A-Z_]+|ACTIVITY_AI_ALLOWED|EXIT_PROMPT|EXIT_SUBMISSION_PLACE|BEFORE_NEXT_SESSION|SUBMISSION_PLACE|FIRST_STUCK_STEP)\b/g) || [];
   add("placeholders", placeholders.length === 0, placeholders, "Replace authoring tokens; recording may be explicitly planned.");
   add("sidebar", lessonTargets(sidebar,prefix).includes(spec.path), spec.path, "Link the exact lesson path in the scope sidebar.");
   const approved = spec.officialSources;
